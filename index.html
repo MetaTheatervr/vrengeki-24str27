@@ -148,13 +148,18 @@
       background: linear-gradient(180deg, rgba(40, 5, 8, 0.24) 0%, rgba(30, 4, 7, 0.44) 100%);
     }
 
+    /* 実画像（header_bg.jpeg）適用時は二重暗幕を防ぎ、鮮やかな赤麻の葉を活かしつつ文字の可読性を確保 */
+    .section-header-base.has-header-img::before {
+      display: none;
+    }
+
     .section-header-base.has-header-img::after {
       content: '';
       position: absolute;
       inset: 0;
       z-index: 1;
       pointer-events: none;
-      background: linear-gradient(135deg, rgba(40, 5, 8, 0.38) 0%, rgba(32, 4, 7, 0.35) 48%, rgba(28, 3, 6, 0.56) 100%);
+      background: linear-gradient(180deg, rgba(32, 4, 7, 0.16) 0%, rgba(24, 2, 5, 0.34) 100%);
     }
 
     /* ヘッダー内部要素の確実な前面封じ込め */
@@ -258,7 +263,7 @@
       <div class="pv-hero-overlay-scrim absolute inset-0 pointer-events-none" aria-hidden="true"></div>
 
       <!-- 通常フロー縦Flexコンテナ（スマホでも見切れ・重なりを起こさない十分な上下パディング） -->
-      <div class="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-12 pb-16 sm:py-16 flex flex-col items-center text-center">
+      <div class="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-12 pb-20 sm:py-16 flex flex-col items-center text-center">
         <!-- 上部祝祭リボン帯 -->
         <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-[#3b080c]/90 border border-kin-light/80 text-kin-pale text-xs sm:text-sm font-extrabold tracking-wider shadow-lg backdrop-blur-sm mb-5">
           <span>🎍 2027年 お正月特別番組</span>
@@ -266,19 +271,13 @@
           <span>一般社団法人メタシアター主催</span>
         </div>
 
-        <!-- 公式ロゴ表示エリア -->
+        <!-- 公式ロゴ表示エリア（オフスクリーン透過・余白トリミング済みの<img>で比率崩れを防止） -->
         <div class="flex flex-col items-center justify-center mb-5 w-full">
-          <canvas
-            id="officialLogoCanvas"
-            class="hidden max-w-[260px] sm:max-w-[340px] md:max-w-[390px] w-full h-auto logo-drop-shadow"
-            aria-label="24時間VR演劇充 公式ロゴ"
-          ></canvas>
-
           <img
             id="officialLogoImgFallback"
             src=""
             alt="24時間VR演劇充 公式ロゴ"
-            class="hidden max-w-[260px] sm:max-w-[340px] md:max-w-[390px] w-full h-auto rounded-2xl logo-drop-shadow object-contain"
+            class="hidden max-h-[180px] sm:max-h-[220px] md:max-h-[250px] max-w-[260px] sm:max-w-[340px] md:max-w-[380px] w-auto h-auto mx-auto object-contain logo-drop-shadow"
           />
 
           <div id="officialLogoFallback" class="max-w-[310px] sm:max-w-[370px] w-full mx-auto py-1">
@@ -315,57 +314,50 @@
             <!-- ① ヒーローエリア：配信チャンネル「VRC放送局」白背景ピルバッジ＋公式X導線 -->
             <div class="mt-3.5 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
               <a
-                href="https://www.youtube.com/@VRC_BroadCasting"
+                href="https://www.youtube.com/@VRCStream/live"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="group inline-flex items-center gap-2.5 pl-3 pr-3.5 py-1.5 rounded-full bg-white hover:bg-[#f8fbff] border-2 border-kin-light shadow-[0_4px_16px_rgba(0,0,0,0.4)] transition"
+                class="group inline-flex items-center gap-2 sm:gap-2.5 pl-3 pr-3.5 py-1.5 rounded-full bg-white hover:bg-[#f8fbff] border-2 border-kin-light shadow-[0_4px_16px_rgba(0,0,0,0.4)] max-w-full transition"
                 aria-label="配信チャンネル：VRC放送局（YouTube生配信）を開く"
               >
-                <span class="px-2 py-0.5 rounded-full bg-enji text-white text-[10px] sm:text-[11px] font-black tracking-wider whitespace-nowrap">
+                <span class="px-2 py-0.5 rounded-full bg-enji text-white text-[10px] sm:text-[11px] font-black tracking-wider whitespace-nowrap flex-shrink-0">
                   配信チャンネル
                 </span>
-                <span class="inline-flex items-center justify-center h-7 sm:h-8">
-                  <canvas
-                    data-vrc-tv-canvas
-                    class="hidden h-7 sm:h-8 w-auto object-contain"
-                    aria-label="VRC放送局 ロゴ"
-                  ></canvas>
-                  <img
-                    data-vrc-tv-img
-                    src=""
-                    alt="VRC放送局 ロゴ"
-                    class="hidden h-7 sm:h-8 w-auto object-contain"
-                  />
-                  <svg
-                    data-vrc-tv-svg
-                    viewBox="0 0 380 230"
-                    class="h-7 sm:h-8 w-auto select-none"
-                    role="img"
-                    aria-label="VRC放送局"
-                  >
-                    <g fill="none" stroke="#0d47f2" stroke-linecap="round" stroke-linejoin="round">
-                      <line x1="184" y1="84" x2="162" y2="28" stroke-width="12" />
-                      <circle cx="160" cy="24" r="11" fill="#0d47f2" stroke="none" />
-                      <line x1="196" y1="84" x2="246" y2="42" stroke-width="12" />
-                      <circle cx="250" cy="39" r="16" fill="#0d47f2" stroke="none" />
-                      <path d="M261 19 A 23 23 0 0 1 278 39" stroke-width="9" />
-                      <path d="M263 4 A 38 38 0 0 1 293 39" stroke-width="9" />
-                      <path d="M104 102 V98 A 24 24 0 0 1 128 74 H252 A 24 24 0 0 1 276 98 V102" stroke-width="18" />
-                      <path d="M104 178 V184 A 24 24 0 0 0 128 208 H252 A 24 24 0 0 0 276 184 V178" stroke-width="18" />
-                    </g>
-                    <text
-                      x="190"
-                      y="163"
-                      text-anchor="middle"
-                      fill="#0d47f2"
-                      font-family="'Inter','Noto Sans JP',sans-serif"
-                      font-weight="900"
-                      font-size="68"
-                      letter-spacing="1"
-                    >VRC放送局</text>
-                  </svg>
-                </span>
-                <span class="text-[11px] sm:text-xs font-extrabold text-[#0d47f2] group-hover:underline whitespace-nowrap">
+                <img
+                  data-vrc-tv-img
+                  src=""
+                  alt="VRC放送局 ロゴ"
+                  class="hidden h-7 sm:h-8 w-auto max-w-[120px] object-contain flex-shrink-0 block"
+                />
+                <svg
+                  data-vrc-tv-svg
+                  viewBox="0 0 380 230"
+                  class="h-7 sm:h-8 w-auto flex-shrink-0 block select-none"
+                  role="img"
+                  aria-label="VRC放送局"
+                >
+                  <g fill="none" stroke="#0d47f2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="184" y1="84" x2="162" y2="28" stroke-width="12" />
+                    <circle cx="160" cy="24" r="11" fill="#0d47f2" stroke="none" />
+                    <line x1="196" y1="84" x2="246" y2="42" stroke-width="12" />
+                    <circle cx="250" cy="39" r="16" fill="#0d47f2" stroke="none" />
+                    <path d="M261 19 A 23 23 0 0 1 278 39" stroke-width="9" />
+                    <path d="M263 4 A 38 38 0 0 1 293 39" stroke-width="9" />
+                    <path d="M104 102 V98 A 24 24 0 0 1 128 74 H252 A 24 24 0 0 1 276 98 V102" stroke-width="18" />
+                    <path d="M104 178 V184 A 24 24 0 0 0 128 208 H252 A 24 24 0 0 0 276 184 V178" stroke-width="18" />
+                  </g>
+                  <text
+                    x="190"
+                    y="163"
+                    text-anchor="middle"
+                    fill="#0d47f2"
+                    font-family="'Inter','Noto Sans JP',sans-serif"
+                    font-weight="900"
+                    font-size="68"
+                    letter-spacing="1"
+                  >VRC放送局</text>
+                </svg>
+                <span class="text-[11px] sm:text-xs font-extrabold text-[#0d47f2] group-hover:underline whitespace-nowrap flex-shrink-0">
                   YouTube生配信 ↗
                 </span>
               </a>
@@ -386,7 +378,7 @@
         <!-- 主要アクションボタン（スマホでも押しやすく高コントラスト） -->
         <div class="w-full max-w-3xl grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-3.5">
           <a
-            href="https://www.youtube.com/@VRC_BroadCasting"
+            href="https://www.youtube.com/@VRCStream/live"
             target="_blank"
             rel="noopener noreferrer"
             class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 sm:py-4 rounded-xl bg-enji hover:bg-enji-light text-white font-serif font-extrabold text-sm sm:text-base border-2 border-kin-light shadow-xl transition"
@@ -504,27 +496,22 @@
               <div class="flex flex-col md:flex-row items-center gap-5 sm:gap-7">
                 <!-- 左側：白背景＋金細枠のVRC放送局大型ロゴカード -->
                 <a
-                  href="https://www.youtube.com/@VRC_BroadCasting"
+                  href="https://www.youtube.com/@VRCStream/live"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="w-full sm:w-64 md:w-60 h-36 sm:h-40 rounded-2xl bg-white border-2 border-kin/60 px-6 py-4 flex items-center justify-center shadow-[0_6px_20px_rgba(13,71,242,0.10)] hover:shadow-[0_10px_26px_rgba(13,71,242,0.18)] hover:border-[#0d47f2]/60 transition flex-shrink-0 group"
                   aria-label="VRC放送局 YouTubeチャンネルを開く"
                 >
-                  <canvas
-                    data-vrc-tv-canvas
-                    class="hidden max-h-28 sm:max-h-32 max-w-full w-auto h-auto object-contain group-hover:scale-[1.03] transition"
-                    aria-label="VRC放送局 ロゴ"
-                  ></canvas>
                   <img
                     data-vrc-tv-img
                     src=""
                     alt="VRC放送局 ロゴ"
-                    class="hidden max-h-28 sm:max-h-32 max-w-full w-auto h-auto object-contain group-hover:scale-[1.03] transition"
+                    class="hidden max-h-24 sm:max-h-28 max-w-[200px] w-auto h-auto object-contain block group-hover:scale-[1.03] transition"
                   />
                   <svg
                     data-vrc-tv-svg
                     viewBox="0 0 380 230"
-                    class="w-full h-auto max-h-28 sm:max-h-32 select-none group-hover:scale-[1.03] transition"
+                    class="max-h-24 sm:max-h-28 max-w-[200px] w-auto h-auto block select-none group-hover:scale-[1.03] transition"
                     role="img"
                     aria-label="VRC放送局"
                   >
@@ -569,7 +556,7 @@
                   </p>
                   <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5 sm:gap-3">
                     <a
-                      href="https://www.youtube.com/@VRC_BroadCasting"
+                      href="https://www.youtube.com/@VRCStream/live"
                       target="_blank"
                       rel="noopener noreferrer"
                       class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#0d47f2] hover:bg-[#0936bd] text-white font-extrabold text-xs sm:text-sm shadow-md transition"
@@ -728,28 +715,23 @@
               <!-- ③ タイムテーブル上部バー：「配信：VRC放送局」白背景ロゴバッジ＋転換枠案内 -->
               <div class="flex flex-wrap items-center gap-2 self-start sm:self-end">
                 <a
-                  href="https://www.youtube.com/@VRC_BroadCasting"
+                  href="https://www.youtube.com/@VRCStream/live"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white hover:bg-[#f4f8ff] border border-kin-light shadow-md transition"
                   aria-label="配信：VRC放送局 YouTubeチャンネルを開く"
                 >
-                  <span class="text-[11px] font-black text-sumi whitespace-nowrap">配信：</span>
-                  <canvas
-                    data-vrc-tv-canvas
-                    class="hidden h-5 w-auto object-contain"
-                    aria-label="VRC放送局 ロゴ"
-                  ></canvas>
+                  <span class="text-[11px] font-black text-sumi whitespace-nowrap flex-shrink-0">配信：</span>
                   <img
                     data-vrc-tv-img
                     src=""
                     alt="VRC放送局 ロゴ"
-                    class="hidden h-5 w-auto object-contain"
+                    class="hidden h-5 sm:h-6 w-auto max-w-[100px] object-contain flex-shrink-0 block"
                   />
                   <svg
                     data-vrc-tv-svg
                     viewBox="0 0 380 230"
-                    class="h-5 w-auto select-none"
+                    class="h-5 sm:h-6 w-auto flex-shrink-0 block select-none"
                     role="img"
                     aria-label="VRC放送局"
                   >
@@ -846,28 +828,14 @@
 
               <!-- 金筆文字タイトル「超豪華お年玉」（初期表示から黄金グラデーション毛筆SVGカリグラフィーを必ず描画し、実画像PNGがあれば余白トリミング後にシームレス差替） -->
               <div class="flex flex-col items-center justify-center my-1">
-                <!-- 実画像PNGのトリミング描画用Canvas -->
-                <canvas
-                  id="giftHeaderTitleCanvas"
-                  class="hidden gift-brush-shadow"
-                  style="display:none; margin:0 auto; height:clamp(56px, 8vw, 76px); width:auto; max-width:min(92%, 460px); object-fit:contain;"
-                  aria-label="超豪華お年玉"
-                ></canvas>
-
-                <!-- Canvas getImageData失敗時の16:9上下余白クリップ拡大ラッパー -->
-                <div
-                  id="giftHeaderTitleClipWrap"
-                  class="hidden relative overflow-hidden mx-auto gift-brush-shadow"
-                  style="display:none; height:clamp(56px, 8vw, 76px); width:min(92%, 420px);"
-                >
-                  <img
-                    id="giftHeaderTitleImg"
-                    src=""
-                    alt="超豪華お年玉"
-                    class="w-full h-full object-cover object-center select-none pointer-events-none"
-                    style="transform: scale(1.75); mix-blend-mode: normal;"
-                  />
-                </div>
+                <!-- オフスクリーントリミング済みの実画像PNG表示用（height:autoで横潰れ・縦肥大を完全防止） -->
+                <img
+                  id="giftHeaderTitleImg"
+                  src=""
+                  alt="超豪華お年玉"
+                  class="hidden block mx-auto w-auto h-auto object-contain gift-brush-shadow select-none"
+                  style="max-width: min(88%, 420px); max-height: 72px;"
+                />
 
                 <!-- 初期状態で必ず表示される黄金グラデーション毛筆SVGカリグラフィー -->
                 <div id="giftHeaderTitleSvgWrap" class="w-full flex justify-center">
@@ -891,7 +859,7 @@
                         <stop offset="0%" stop-color="#fff9d6" />
                         <stop offset="55%" stop-color="#d49b1f" />
                         <stop offset="100%" stop-color="#6e4404" />
-                      </filter>
+                      </linearGradient>
                       <filter id="goldBrushDropShadow" x="-12%" y="-20%" width="124%" height="145%">
                         <feDropShadow dx="0" dy="3" stdDeviation="2.2" flood-color="#1a0305" flood-opacity="0.92" />
                         <feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#0d0102" flood-opacity="0.65" />
@@ -928,7 +896,7 @@
           </div>
 
           <div class="p-4 sm:p-7 bg-[#fffdf9]">
-            <!-- お年玉総まとめ画像（存在時のみ自動表示） -->
+            <!-- お年玉総まとめ画像（存在時のみ自動表示・透過PNGも通常JPGも美しく読めるワイドサイズ） -->
             <div id="giftSummaryImageWrap" class="hidden mb-7 pb-7 border-b border-stone-200">
               <div class="flex items-center justify-between gap-2 mb-3">
                 <h3 class="font-serif font-extrabold text-sm sm:text-base text-sumi">
@@ -939,19 +907,19 @@
               <button
                 type="button"
                 id="giftSummaryImageBtn"
-                class="block w-full max-w-lg mx-auto rounded-2xl overflow-hidden border-2 border-kin shadow-md hover:shadow-xl transition group"
+                class="block w-full max-w-4xl mx-auto rounded-2xl overflow-hidden transition group"
               >
                 <img
                   id="giftSummaryImage"
                   src=""
                   alt="24時間VR演劇充 超豪華お年玉プレゼント総まとめ画像"
-                  class="w-full h-auto object-contain group-hover:scale-[1.01] transition"
+                  class="w-full h-auto object-contain group-hover:scale-[1.005] transition"
                 />
               </button>
             </div>
 
-            <!-- プレゼントカテゴリ絞り込みタブ（全5タブ完全実装） -->
-            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-6" role="tablist" aria-label="プレゼントカテゴリ絞り込み">
+            <!-- プレゼントカテゴリ絞り込みタブ（PC・スマホとも右端見切れを起こさない折り返し表示） -->
+            <div class="flex flex-wrap items-center gap-2 pb-2 mb-6" role="tablist" aria-label="プレゼントカテゴリ絞り込み">
               <button
                 type="button"
                 data-gift-cat="all"
@@ -1126,28 +1094,23 @@
           </span>
           <span class="hidden sm:inline text-amber-100/40">／</span>
           <a
-            href="https://www.youtube.com/@VRC_BroadCasting"
+            href="https://www.youtube.com/@VRCStream/live"
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-white text-sumi border border-kin-light shadow-sm hover:bg-[#f4f8ff] transition"
             aria-label="配信チャンネル：VRC放送局 YouTubeチャンネルを開く"
           >
-            <span class="text-[11px] font-extrabold text-sumi">配信チャンネル：</span>
-            <canvas
-              data-vrc-tv-canvas
-              class="hidden h-4 w-auto object-contain"
-              aria-label="VRC放送局 ロゴ"
-            ></canvas>
+            <span class="text-[11px] font-extrabold text-sumi whitespace-nowrap flex-shrink-0">配信チャンネル：</span>
             <img
               data-vrc-tv-img
               src=""
               alt="VRC放送局 ロゴ"
-              class="hidden h-4 w-auto object-contain"
+              class="hidden h-4 sm:h-5 w-auto max-w-[90px] object-contain flex-shrink-0 block"
             />
             <svg
               data-vrc-tv-svg
               viewBox="0 0 380 230"
-              class="h-4 w-auto select-none"
+              class="h-4 sm:h-5 w-auto flex-shrink-0 block select-none"
               role="img"
               aria-label="VRC放送局"
             >
@@ -1176,7 +1139,7 @@
         </div>
       </div>
       <div class="flex flex-wrap items-center justify-center gap-3 text-xs font-bold flex-shrink-0">
-        <a href="https://www.youtube.com/@VRC_BroadCasting" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-enji hover:bg-enji-light text-white border border-kin-light/60 transition">
+        <a href="https://www.youtube.com/@VRCStream/live" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-enji hover:bg-enji-light text-white border border-kin-light/60 transition">
           ▶ VRC放送局（YouTube）
         </a>
         <a href="#top" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-kin-pale border border-kin-light/40 transition">
@@ -1209,7 +1172,7 @@
         id="lightboxImg"
         src=""
         alt="拡大画像"
-        class="max-h-[82vh] w-auto max-w-full rounded-2xl border-2 border-kin-light shadow-2xl object-contain bg-white"
+        class="max-h-[82vh] w-auto max-w-full rounded-2xl border-2 border-kin-light shadow-2xl object-contain bg-[#fffdf9]"
       />
     </div>
   </div>
@@ -1648,133 +1611,143 @@
       }
 
       function renderTransparentLogoFromSource(src, onErrorCallback) {
-        const canvas = document.getElementById('officialLogoCanvas');
         const imgFallback = document.getElementById('officialLogoImgFallback');
         const svgFallback = document.getElementById('officialLogoFallback');
-        if (!canvas || !svgFallback) return;
+        if (!imgFallback || !svgFallback) return;
 
         const img = new Image();
         img.onload = function () {
           try {
-            const maxDim = 820;
+            const maxDim = 760;
             const natW = img.naturalWidth || 1;
             const natH = img.naturalHeight || 1;
             const scale = Math.min(1, maxDim / Math.max(natW, natH));
             const w = Math.max(1, Math.round(natW * scale));
             const h = Math.max(1, Math.round(natH * scale));
 
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d', { willReadFrequently: true });
+            const workCanvas = document.createElement('canvas');
+            workCanvas.width = w;
+            workCanvas.height = h;
+            const ctx = workCanvas.getContext('2d', { willReadFrequently: true });
             if (!ctx) throw new Error('Canvas 2D context unavailable');
 
             ctx.clearRect(0, 0, w, h);
             ctx.drawImage(img, 0, 0, w, h);
 
-            try {
-              const imageData = ctx.getImageData(0, 0, w, h);
-              const data = imageData.data;
+            const imageData = ctx.getImageData(0, 0, w, h);
+            const data = imageData.data;
 
-              const cornerOffsets = [
-                0,
-                (w - 1) * 4,
-                ((h - 1) * w) * 4,
-                (w * h - 1) * 4
-              ];
-              let hasAlphaCorner = false;
-              for (let c = 0; c < cornerOffsets.length; c++) {
-                if (data[cornerOffsets[c] + 3] < 200) {
-                  hasAlphaCorner = true;
-                  break;
+            const cornerOffsets = [
+              0,
+              (w - 1) * 4,
+              ((h - 1) * w) * 4,
+              (w * h - 1) * 4
+            ];
+            let hasAlphaCorner = false;
+            for (let c = 0; c < cornerOffsets.length; c++) {
+              if (data[cornerOffsets[c] + 3] < 200) {
+                hasAlphaCorner = true;
+                break;
+              }
+            }
+
+            if (!hasAlphaCorner) {
+              const visited = new Uint8Array(w * h);
+              const queue = new Int32Array(w * h);
+              let head = 0;
+              let tail = 0;
+
+              const isDarkBgPixel = function (pixelIdx) {
+                const o = pixelIdx * 4;
+                return data[o] < 28 && data[o + 1] < 24 && data[o + 2] < 24;
+              };
+
+              const enqueueIfDark = function (x, y) {
+                if (x < 0 || x >= w || y < 0 || y >= h) return;
+                const idx = y * w + x;
+                if (visited[idx]) return;
+                if (isDarkBgPixel(idx)) {
+                  visited[idx] = 1;
+                  queue[tail++] = idx;
                 }
+              };
+
+              for (let x = 0; x < w; x++) {
+                enqueueIfDark(x, 0);
+                enqueueIfDark(x, h - 1);
+              }
+              for (let y = 0; y < h; y++) {
+                enqueueIfDark(0, y);
+                enqueueIfDark(w - 1, y);
               }
 
-              if (!hasAlphaCorner) {
-                const visited = new Uint8Array(w * h);
-                const queue = new Int32Array(w * h);
-                let head = 0;
-                let tail = 0;
+              while (head < tail) {
+                const idx = queue[head++];
+                const x = idx % w;
+                const y = (idx - x) / w;
+                data[idx * 4 + 3] = 0;
 
-                function isDarkBgPixel(pixelIdx) {
-                  const o = pixelIdx * 4;
-                  const r = data[o];
-                  const g = data[o + 1];
-                  const b = data[o + 2];
-                  return r < 28 && g < 24 && b < 24;
-                }
+                if (x > 0) enqueueIfDark(x - 1, y);
+                if (x < w - 1) enqueueIfDark(x + 1, y);
+                if (y > 0) enqueueIfDark(x, y - 1);
+                if (y < h - 1) enqueueIfDark(x, y + 1);
+              }
 
-                function enqueueIfDark(x, y) {
-                  if (x < 0 || x >= w || y < 0 || y >= h) return;
+              for (let y = 1; y < h - 1; y++) {
+                for (let x = 1; x < w - 1; x++) {
                   const idx = y * w + x;
-                  if (visited[idx]) return;
-                  if (isDarkBgPixel(idx)) {
-                    visited[idx] = 1;
-                    queue[tail++] = idx;
-                  }
-                }
-
-                for (let x = 0; x < w; x++) {
-                  enqueueIfDark(x, 0);
-                  enqueueIfDark(x, h - 1);
-                }
-                for (let y = 0; y < h; y++) {
-                  enqueueIfDark(0, y);
-                  enqueueIfDark(w - 1, y);
-                }
-
-                while (head < tail) {
-                  const idx = queue[head++];
-                  const x = idx % w;
-                  const y = (idx - x) / w;
-                  data[idx * 4 + 3] = 0;
-
-                  if (x > 0) enqueueIfDark(x - 1, y);
-                  if (x < w - 1) enqueueIfDark(x + 1, y);
-                  if (y > 0) enqueueIfDark(x, y - 1);
-                  if (y < h - 1) enqueueIfDark(x, y + 1);
-                }
-
-                for (let y = 1; y < h - 1; y++) {
-                  for (let x = 1; x < w - 1; x++) {
-                    const idx = y * w + x;
-                    if (visited[idx]) continue;
-                    const touchesTransparent =
-                      visited[idx - 1] || visited[idx + 1] || visited[idx - w] || visited[idx + w];
-                    if (touchesTransparent) {
-                      const o = idx * 4;
-                      const lum = data[o] * 0.299 + data[o + 1] * 0.587 + data[o + 2] * 0.114;
-                      if (lum < 52) {
-                        data[o + 3] = Math.round((lum / 52) * 195);
-                      }
+                  if (visited[idx]) continue;
+                  const touchesTransparent =
+                    visited[idx - 1] || visited[idx + 1] || visited[idx - w] || visited[idx + w];
+                  if (touchesTransparent) {
+                    const o = idx * 4;
+                    const lum = data[o] * 0.299 + data[o + 1] * 0.587 + data[o + 2] * 0.114;
+                    if (lum < 52) {
+                      data[o + 3] = Math.round((lum / 52) * 195);
                     }
                   }
                 }
-
-                ctx.putImageData(imageData, 0, 0);
               }
-            } catch (pixelErr) {
-              // CORS等でピクセル読み取りが制限された場合は通常<img>へ安全に切り替え
-              if (imgFallback) {
-                imgFallback.src = src;
-                imgFallback.classList.remove('hidden');
-                canvas.classList.add('hidden');
-                svgFallback.classList.add('hidden');
-                return;
+
+              ctx.putImageData(imageData, 0, 0);
+            }
+
+            // 周囲の透明余白も自動トリミングして<img>へ出力
+            let minX = w, minY = h, maxX = -1, maxY = -1;
+            for (let y = 0; y < h; y++) {
+              for (let x = 0; x < w; x++) {
+                if (data[(y * w + x) * 4 + 3] >= 16) {
+                  if (x < minX) minX = x;
+                  if (x > maxX) maxX = x;
+                  if (y < minY) minY = y;
+                  if (y > maxY) maxY = y;
+                }
               }
             }
 
-            canvas.classList.remove('hidden');
-            if (imgFallback) imgFallback.classList.add('hidden');
+            let outCanvas = workCanvas;
+            if (maxX >= minX && maxY >= minY) {
+              const pad = 6;
+              const sx = Math.max(0, minX - pad);
+              const sy = Math.max(0, minY - pad);
+              const sw = Math.min(w - sx, (maxX - minX + 1) + pad * 2);
+              const sh = Math.min(h - sy, (maxY - minY + 1) + pad * 2);
+              outCanvas = document.createElement('canvas');
+              outCanvas.width = sw;
+              outCanvas.height = sh;
+              outCanvas.getContext('2d').drawImage(workCanvas, sx, sy, sw, sh, 0, 0, sw, sh);
+            }
+
+            imgFallback.src = outCanvas.toDataURL('image/png');
+            imgFallback.style.mixBlendMode = '';
+            imgFallback.classList.remove('hidden');
             svgFallback.classList.add('hidden');
           } catch (err) {
-            if (imgFallback) {
-              imgFallback.src = src;
-              imgFallback.classList.remove('hidden');
-              canvas.classList.add('hidden');
-              svgFallback.classList.add('hidden');
-            } else if (typeof onErrorCallback === 'function') {
-              onErrorCallback();
-            }
+            // ローカルfile://等でgetImageDataが制限された場合はスクリーン合成で黒背景を抑えて<img>表示
+            imgFallback.src = src;
+            imgFallback.style.mixBlendMode = 'lighten';
+            imgFallback.classList.remove('hidden');
+            svgFallback.classList.add('hidden');
           }
         };
         img.onerror = function () {
@@ -1807,12 +1780,11 @@
         tryLogo(0);
       }
 
-      /* 配信チャンネル「VRC放送局」ロゴ（logo_tv.png）読込＆上下左右の透明／純白余白自動トリミング描画 */
+      /* 配信チャンネル「VRC放送局」ロゴ（logo_tv.png）：オフスクリーンで余白トリミングし標準<img>へDataURL反映（Flex幅崩れゼロ） */
       function initVrcTvLogos() {
-        const canvases = document.querySelectorAll('canvas[data-vrc-tv-canvas]');
         const imgs = document.querySelectorAll('img[data-vrc-tv-img]');
         const svgs = document.querySelectorAll('svg[data-vrc-tv-svg]');
-        if (!canvases.length && !imgs.length) return;
+        if (!imgs.length) return;
 
         const candidates = [
           './logo_tv.png',
@@ -1836,7 +1808,7 @@
             try {
               const natW = probe.naturalWidth || 1;
               const natH = probe.naturalHeight || 1;
-              const maxDim = 960;
+              const maxDim = 640;
               const scale = Math.min(1, maxDim / Math.max(natW, natH));
               const w = Math.max(1, Math.round(natW * scale));
               const h = Math.max(1, Math.round(natH * scale));
@@ -1866,7 +1838,7 @@
                   const b = data[o + 2];
                   const a = data[o + 3];
 
-                  if (r > 248 && g > 248 && b > 248) {
+                  if (r > 246 && g > 246 && b > 246) {
                     data[o + 3] = 0;
                     continue;
                   }
@@ -1890,30 +1862,28 @@
                 const sw = Math.min(w - sx, (maxX - minX + 1) + padX * 2);
                 const sh = Math.min(h - sy, (maxY - minY + 1) + padY * 2);
 
-                canvases.forEach(function (cv) {
-                  cv.width = sw;
-                  cv.height = sh;
-                  const outCtx = cv.getContext('2d');
-                  if (outCtx) {
-                    outCtx.clearRect(0, 0, sw, sh);
-                    outCtx.drawImage(workCanvas, sx, sy, sw, sh, 0, 0, sw, sh);
-                    cv.classList.remove('hidden');
-                  }
-                });
+                const outCanvas = document.createElement('canvas');
+                outCanvas.width = sw;
+                outCanvas.height = sh;
+                outCanvas.getContext('2d').drawImage(workCanvas, sx, sy, sw, sh, 0, 0, sw, sh);
+                const trimmedDataUrl = outCanvas.toDataURL('image/png');
 
-                imgs.forEach(function (im) { im.classList.add('hidden'); });
+                imgs.forEach(function (im) {
+                  im.width = sw;
+                  im.height = sh;
+                  im.style.aspectRatio = sw + ' / ' + sh;
+                  im.src = trimmedDataUrl;
+                  im.classList.remove('hidden');
+                });
                 svgs.forEach(function (sv) { sv.classList.add('hidden'); });
                 return;
               }
 
               throw new Error('Empty bounding box');
             } catch (err) {
-              imgs.forEach(function (im) {
-                im.src = src;
-                im.classList.remove('hidden');
-              });
-              canvases.forEach(function (cv) { cv.classList.add('hidden'); });
-              svgs.forEach(function (sv) { sv.classList.add('hidden'); });
+              // ローカルfile://等でトリミング制限時は余白なしの精密ベクターSVGを維持して崩れを防ぐ
+              imgs.forEach(function (im) { im.classList.add('hidden'); });
+              svgs.forEach(function (sv) { sv.classList.remove('hidden'); });
             }
           };
 
@@ -1926,21 +1896,14 @@
         tryNext(0);
       }
 
-      /* プレゼントセクションヘッダー：金筆文字「超豪華お年玉」のNFC/NFD全パターン読込＆安全トリミング（未読込時は黄金毛筆SVGを維持） */
+      /* プレゼントセクションヘッダー：金筆文字「超豪華お年玉」オフスクリーントリミング→<img>反映（比率ロック・未読込時は黄金毛筆SVG維持） */
       function initGiftHeaderBrushTitle() {
-        const canvas = document.getElementById('giftHeaderTitleCanvas');
-        const clipWrap = document.getElementById('giftHeaderTitleClipWrap');
         const imgEl = document.getElementById('giftHeaderTitleImg');
         const svgWrap = document.getElementById('giftHeaderTitleSvgWrap');
-        if (!canvas || !svgWrap) return;
+        if (!imgEl || !svgWrap) return;
 
         function keepGoldenBrushSvg() {
-          canvas.classList.add('hidden');
-          canvas.style.display = 'none';
-          if (clipWrap) {
-            clipWrap.classList.add('hidden');
-            clipWrap.style.display = 'none';
-          }
+          imgEl.classList.add('hidden');
           svgWrap.classList.remove('hidden');
         }
 
@@ -1978,7 +1941,7 @@
             try {
               const natW = probe.naturalWidth || 1;
               const natH = probe.naturalHeight || 1;
-              const workMax = 1280;
+              const workMax = 1100;
               const scale = Math.min(1, workMax / Math.max(natW, natH));
               const w = Math.max(1, Math.round(natW * scale));
               const h = Math.max(1, Math.round(natH * scale));
@@ -1999,7 +1962,7 @@
               let whiteCorners = 0;
               for (let c = 0; c < corners.length; c++) {
                 const o = corners[c];
-                if (data[o + 3] > 200 && data[o] > 248 && data[o + 1] > 248 && data[o + 2] > 248) {
+                if (data[o + 3] > 200 && data[o] > 246 && data[o + 1] > 246 && data[o + 2] > 246) {
                   whiteCorners++;
                 }
               }
@@ -2009,11 +1972,11 @@
                   const r = data[i];
                   const g = data[i + 1];
                   const b = data[i + 2];
-                  if (r > 248 && g > 248 && b > 248) {
+                  if (r > 246 && g > 246 && b > 246) {
                     data[i + 3] = 0;
-                  } else if (r > 236 && g > 236 && b > 232) {
+                  } else if (r > 234 && g > 234 && b > 230) {
                     const avg = (r + g + b) / 3;
-                    data[i + 3] = Math.min(data[i + 3], Math.max(0, Math.round(((250 - avg) / 14) * 255)));
+                    data[i + 3] = Math.min(data[i + 3], Math.max(0, Math.round(((248 - avg) / 14) * 255)));
                   }
                 }
                 tempCtx.putImageData(imageDataObj, 0, 0);
@@ -2028,8 +1991,8 @@
                 for (let x = 0; x < w; x++) {
                   const o = (y * w + x) * 4;
                   const alpha = data[o + 3];
-                  const isPureWhite = data[o] > 248 && data[o + 1] > 248 && data[o + 2] > 248;
-                  if (alpha >= 18 && !isPureWhite) {
+                  const isPureWhite = data[o] > 246 && data[o + 1] > 246 && data[o + 2] > 246;
+                  if (alpha >= 20 && !isPureWhite) {
                     if (x < minX) minX = x;
                     if (x > maxX) maxX = x;
                     if (y < minY) minY = y;
@@ -2039,42 +2002,31 @@
               }
 
               if (maxX >= minX && maxY >= minY) {
-                const padX = Math.max(4, Math.round((maxX - minX + 1) * 0.03));
-                const padY = Math.max(4, Math.round((maxY - minY + 1) * 0.07));
+                const padX = Math.max(4, Math.round((maxX - minX + 1) * 0.025));
+                const padY = Math.max(4, Math.round((maxY - minY + 1) * 0.06));
                 const sx = Math.max(0, minX - padX);
                 const sy = Math.max(0, minY - padY);
                 const sw = Math.min(w - sx, (maxX - minX + 1) + padX * 2);
                 const sh = Math.min(h - sy, (maxY - minY + 1) + padY * 2);
 
-                canvas.width = sw;
-                canvas.height = sh;
-                const outCtx = canvas.getContext('2d');
-                if (!outCtx) throw new Error('Output 2D context unavailable');
-                outCtx.clearRect(0, 0, sw, sh);
-                outCtx.drawImage(tempCanvas, sx, sy, sw, sh, 0, 0, sw, sh);
+                const outCanvas = document.createElement('canvas');
+                outCanvas.width = sw;
+                outCanvas.height = sh;
+                outCanvas.getContext('2d').drawImage(tempCanvas, sx, sy, sw, sh, 0, 0, sw, sh);
 
-                canvas.classList.remove('hidden');
-                canvas.style.display = 'block';
-                if (clipWrap) {
-                  clipWrap.classList.add('hidden');
-                  clipWrap.style.display = 'none';
-                }
+                imgEl.width = sw;
+                imgEl.height = sh;
+                imgEl.style.aspectRatio = sw + ' / ' + sh;
+                imgEl.src = outCanvas.toDataURL('image/png');
+                imgEl.classList.remove('hidden');
                 svgWrap.classList.add('hidden');
                 return;
               }
 
-              throw new Error('Fallback to CSS center clip');
+              keepGoldenBrushSvg();
             } catch (cropErr) {
-              if (clipWrap && imgEl) {
-                imgEl.src = src;
-                clipWrap.classList.remove('hidden');
-                clipWrap.style.display = 'block';
-                canvas.classList.add('hidden');
-                canvas.style.display = 'none';
-                svgWrap.classList.add('hidden');
-              } else {
-                keepGoldenBrushSvg();
-              }
+              // file://等で白背景透過が行えない場合は白枠が出ない黄金毛筆SVGを維持
+              keepGoldenBrushSvg();
             }
           };
 
@@ -2530,15 +2482,24 @@
             wrap.classList.add('hidden');
             return;
           }
+          const candidateUrl = candidates[idx];
           const probe = new Image();
           probe.onload = function () {
-            img.src = candidates[idx];
+            img.src = candidateUrl;
+            // 透過PNG（presents.png）の場合は外枠線を付けず台紙に自然に馴染ませ、JPGの場合は金縁を付与
+            const isPng = /\.png($|\?)/i.test(candidateUrl);
+            if (isPng) {
+              btn.classList.remove('border-2', 'border-kin', 'shadow-md');
+              btn.classList.add('hover:opacity-95');
+            } else {
+              btn.classList.add('border-2', 'border-kin', 'shadow-md', 'hover:shadow-xl');
+            }
             wrap.classList.remove('hidden');
           };
           probe.onerror = function () {
             tryNext(idx + 1);
           };
-          probe.src = candidates[idx];
+          probe.src = candidateUrl;
         }
 
         tryNext(0);
@@ -2577,9 +2538,9 @@
         setInterval(renderSchedule, 30000);
 
         setupOptionalSummaryImage('giftSummaryImageWrap', 'giftSummaryImage', 'giftSummaryImageBtn', [
+          './presents.png',
           './presents.jpg',
           './presents.jpeg',
-          './presents.png',
           './Gemini_Generated_Image_f7edad33c0c5c3a0.jpeg'
         ]);
 
