@@ -65,7 +65,7 @@
       overflow-x: hidden;
     }
 
-    /* 高精細・金箔和紙固定背景レイヤー（引き伸ばしによるボケを防止） */
+    /* 高精細・金箔和紙固定背景レイヤー */
     #goldBgLayer {
       position: fixed;
       inset: 0;
@@ -75,48 +75,72 @@
       background-image:
         radial-gradient(circle at 18% 12%, rgba(255, 249, 214, 0.55) 0%, transparent 48%),
         radial-gradient(circle at 84% 85%, rgba(154, 98, 14, 0.35) 0%, transparent 52%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%23fff6cf' stroke-opacity='0.14' stroke-width='1'%3E%3Cpath d='M0 60 L60 0 L120 60 L60 120 Z M120 60 L180 0 L240 60 L180 120 Z M0 180 L60 120 L120 180 L60 240 Z M120 180 L180 120 L240 180 L180 240 Z'/%3E%3C/g%3E%3Cg fill='%23fff8d6' fill-opacity='0.22'%3E%3Crect x='22' y='30' width='4' height='4' transform='rotate(18 22 30)'/%3E%3Crect x='145' y='18' width='5' height='3' transform='rotate(-22 145 18)'/%3E%3Crect x='88' y='92' width='3' height='3' transform='rotate(35 88 92)'/%3E%3Crect x='198' y='112' width='5' height='4' transform='rotate(12 198 112)'/%3E%3Crect x='46' y='168' width='4' height='4' transform='rotate(-15 46 168)'/%3E%3Crect x='164' y='204' width='6' height='3' transform='rotate(28 164 204)'/%3E%3C/g%3E%3Cg fill='%2399620c' fill-opacity='0.12'%3E%3Crect x='64' y='44' width='4' height='3' transform='rotate(-14 64 44)'/%3E%3Crect x='210' y='52' width='3' height='4' transform='rotate(24 210 52)'/%3E%3Crect x='122' y='152' width='5' height='3' transform='rotate(-30 122 152)'/%3E%3Crect x='24' y='212' width='4' height='3' transform='rotate(16 24 212)'/%3E%3C/g%3E%3C/svg%3E"),
-        linear-gradient(145deg, #f3d67a 0%, #e1b54a 48%, #c79028 100%);
-      background-size: auto, auto, 240px 240px, cover;
-      background-repeat: no-repeat, no-repeat, repeat, no-repeat;
-      transform: translateZ(0);
+        linear-gradient(135deg, #e7be5b 0%, #cf9a2d 48%, #b9821d 100%);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
     }
 
     #goldBgLayer.has-real-bg {
       background-image:
-        linear-gradient(180deg, rgba(255, 248, 220, 0.12) 0%, rgba(168, 114, 24, 0.1) 100%),
-        var(--gold-bg-url);
-      background-size: cover, cover;
-      background-position: center, center;
-      background-repeat: no-repeat, no-repeat;
+        var(--gold-bg-url),
+        radial-gradient(circle at 18% 12%, rgba(255, 249, 214, 0.35) 0%, transparent 48%),
+        linear-gradient(135deg, #e7be5b 0%, #cf9a2d 48%, #b9821d 100%);
+      background-size: cover, cover, cover;
+      background-position: center, center, center;
+      background-repeat: no-repeat, no-repeat, no-repeat;
     }
 
-    /* 全セクション共通ヘッダー背景（添付の赤・青海波画像 AdobeStock_2221944784.jpeg に統一） */
+    /* 全セクション共通ヘッダー背景（header_bg.jpeg 優先・シームレス幾何学フォールバック） */
     .section-header-base {
       position: relative;
       overflow: hidden;
-      background-color: #a91c18;
-      /* 画像未読込時・プレビュー環境でも同じ赤・青海波の雰囲気を維持する高精細フォールバック */
+      background-color: #8b161b;
       background-image:
-        radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.06) 35%, rgba(56, 4, 6, 0.58) 100%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48' viewBox='0 0 96 48'%3E%3Crect width='96' height='48' fill='%23b6201a'/%3E%3Cg fill='none' stroke='%23e24b37' stroke-width='4.5'%3E%3Ccircle cx='0' cy='48' r='44'/%3E%3Ccircle cx='0' cy='48' r='34'/%3E%3Ccircle cx='0' cy='48' r='24'/%3E%3Ccircle cx='0' cy='48' r='14'/%3E%3Ccircle cx='96' cy='48' r='44'/%3E%3Ccircle cx='96' cy='48' r='34'/%3E%3Ccircle cx='96' cy='48' r='24'/%3E%3Ccircle cx='96' cy='48' r='14'/%3E%3Ccircle cx='48' cy='24' r='44'/%3E%3Ccircle cx='48' cy='24' r='34'/%3E%3Ccircle cx='48' cy='24' r='24'/%3E%3Ccircle cx='48' cy='24' r='14'/%3E%3Ccircle cx='48' cy='72' r='44'/%3E%3Ccircle cx='48' cy='72' r='34'/%3E%3Ccircle cx='48' cy='72' r='24'/%3E%3Ccircle cx='48' cy='72' r='14'/%3E%3C/g%3E%3C/svg%3E");
-      background-size: cover, 96px 48px;
-      background-position: center, center;
-      background-repeat: no-repeat, repeat;
+        radial-gradient(circle at 18% 20%, rgba(255, 190, 175, 0.22) 0%, transparent 55%),
+        repeating-linear-gradient(
+          60deg,
+          rgba(255, 224, 178, 0.07) 0px,
+          rgba(255, 224, 178, 0.07) 2px,
+          transparent 2px,
+          transparent 24px
+        ),
+        repeating-linear-gradient(
+          -60deg,
+          rgba(255, 224, 178, 0.07) 0px,
+          rgba(255, 224, 178, 0.07) 2px,
+          transparent 2px,
+          transparent 24px
+        ),
+        linear-gradient(135deg, #6e1015 0%, #9f1b22 50%, #5c0c10 100%);
+      background-size: cover, 48px 48px, 48px 48px, cover;
+      background-position: center, 0 0, 0 0, center;
+      background-repeat: no-repeat, repeat, repeat, no-repeat;
     }
 
-    /* 実画像（AdobeStock_2221944784.jpeg / header_bg.jpg 等）読み込み後に全ヘッダーへ一括適用 */
     .section-header-base.has-header-img {
-      background-image:
-        linear-gradient(180deg, rgba(46, 5, 7, 0.34) 0%, rgba(34, 4, 6, 0.46) 100%),
-        var(--section-header-bg-url);
-      background-size: cover, cover;
-      background-position: center, center;
-      background-repeat: no-repeat, no-repeat;
+      background-color: transparent;
+      background-image: var(--section-header-bg-url);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .section-header-base.has-header-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(16, 4, 5, 0.16) 0%, rgba(16, 4, 5, 0.34) 100%);
+    }
+
+    .section-header-base > * {
+      position: relative;
+      z-index: 1;
     }
 
     .header-title-shadow {
-      text-shadow: 0 2px 10px rgba(34, 3, 5, 0.72);
+      text-shadow: 0 2px 10px rgba(16, 4, 5, 0.9);
     }
 
     /* 劇場二重金縁パネル */
@@ -201,7 +225,7 @@
           <span>一般社団法人メタシアター主催</span>
         </div>
 
-        <!-- 公式ロゴ表示エリア（Canvas透過またはimg表示＋SVGフォールバック） -->
+        <!-- 公式ロゴ表示エリア -->
         <div class="flex flex-col items-center justify-center mb-5">
           <canvas
             id="officialLogoCanvas"
@@ -216,7 +240,6 @@
             class="hidden max-w-[270px] sm:max-w-[350px] md:max-w-[400px] w-full h-auto rounded-2xl logo-drop-shadow"
           />
 
-          <!-- ロゴ画像未配置時のSVGフォールバック -->
           <div id="officialLogoFallback" class="max-w-[320px] sm:max-w-[380px] w-full mx-auto py-2">
             <div class="rounded-3xl bg-gradient-to-b from-[#3d0a0c]/90 via-[#7a1217]/90 to-[#260607]/90 border-4 border-kin-light px-6 py-5 shadow-2xl backdrop-blur-sm">
               <div class="text-[11px] font-extrabold tracking-[0.25em] text-kin-pale mb-1">2027 NEW YEAR SPECIAL</div>
@@ -238,7 +261,7 @@
           <span class="text-kin-pale">全24作品一挙放送</span>
         </h1>
 
-        <!-- 開催日時＆配信場所バー（半透明ガラスオーバーレイ） -->
+        <!-- 開催日時＆配信場所バー -->
         <div class="max-w-3xl mx-auto rounded-2xl bg-black/50 backdrop-blur-md border border-kin-light/70 px-4 sm:px-6 py-3.5 text-washi shadow-xl mb-5">
           <p class="font-mono font-extrabold text-sm sm:text-lg md:text-xl text-kin-pale tracking-wide">
             2027年1月1日(金) 18:00 ～ 1月2日(土) 18:00
@@ -305,7 +328,6 @@
 
         <!-- 番組概要カード -->
         <div class="washi-panel rounded-3xl overflow-hidden">
-          <!-- 番組概要 統一ヘッダー帯（赤・青海波） -->
           <div
             data-unified-header
             class="section-header-base px-5 sm:px-8 py-6 sm:py-7 border-b-2 border-kin-light text-center text-washi"
@@ -323,7 +345,6 @@
               <strong class="text-sumi">『24時間VR演劇充』</strong>は、2027年元日の夜18時から翌1月2日18時まで、VR空間で活動する個性豊かな劇団・クリエイターの過去公演映像を一挙にお届けするお正月特別生配信です。アーカイブは残らないリアルタイム限定上映。ぜひYouTubeチャットやX（<span class="font-bold text-enji">#24時間VR演劇充</span>）で感想を語り合いながらお楽しみください！
             </p>
 
-            <!-- 3つの見どころ指標 -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div class="rounded-2xl bg-washi-warm border border-kin/60 p-5 text-center">
                 <div class="font-serif font-extrabold text-3xl sm:text-4xl text-enji mb-1">24時間</div>
@@ -346,7 +367,6 @@
 
         <!-- メインパートナー独立セクション（並列しない・PICOが上 → NUNUPCが下） -->
         <div id="partners" class="washi-panel rounded-3xl overflow-hidden">
-          <!-- メインパートナー 統一ヘッダー帯（赤・青海波） -->
           <div
             data-unified-header
             class="section-header-base px-5 sm:px-8 py-6 sm:py-7 border-b-2 border-kin-light text-center text-washi"
@@ -362,14 +382,12 @@
             </p>
           </div>
 
-          <!-- 並列しない縦積み構成（1社＝1段の大型独立カード） -->
           <div class="p-5 sm:p-8 space-y-5">
 
             <!-- メインパートナー①：PICO Technology Japan株式会社（上段） -->
             <div class="rounded-2xl bg-gradient-to-r from-sumi via-[#3d1417] to-enji-dark border-2 border-kin-light p-5 sm:p-7 text-washi shadow-xl">
               <div class="flex flex-col md:flex-row items-center justify-between gap-5">
                 <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 text-center sm:text-left min-w-0">
-                  <!-- 白ベースロゴプレート（pico_logo.png 優先＋フォールバック） -->
                   <div class="w-56 sm:w-60 h-24 rounded-2xl bg-white border-2 border-kin-light px-5 py-3 flex items-center justify-center shadow-lg flex-shrink-0 overflow-hidden">
                     <img
                       data-partner-logo="pico"
@@ -407,11 +425,10 @@
               </div>
             </div>
 
-            <!-- メインパートナー②：NUNUPC（下段・正方形ロゴの上下白余白をカットして文字を大きく表示） -->
+            <!-- メインパートナー②：NUNUPC（下段） -->
             <div class="rounded-2xl bg-gradient-to-r from-enji-dark via-enji to-enji-dark border-2 border-kin-pale p-5 sm:p-7 text-washi shadow-xl">
               <div class="flex flex-col md:flex-row items-center justify-between gap-5">
                 <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 text-center sm:text-left min-w-0">
-                  <!-- 白ベースロゴプレート（nunupc_logo.png の上下余白を自動で拡大トリミング） -->
                   <div class="w-56 sm:w-60 h-24 rounded-2xl bg-white border-2 border-kin-pale px-3 flex items-center justify-center shadow-lg flex-shrink-0 overflow-hidden">
                     <img
                       data-partner-logo="nunupc"
@@ -456,7 +473,6 @@
       <div class="max-w-5xl mx-auto">
         <div class="washi-panel rounded-3xl overflow-hidden">
 
-          <!-- タイムテーブル 統一ヘッダー帯（赤・青海波） -->
           <div
             data-unified-header
             class="section-header-base px-5 sm:px-8 py-6 sm:py-7 border-b-2 border-kin-light text-washi"
@@ -485,7 +501,6 @@
           </div>
 
           <div class="p-4 sm:p-7">
-            <!-- 時間帯フィルタータブ（検索欄なし・すっきり一覧表示） -->
             <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-5" role="tablist" aria-label="時間帯で絞り込み">
               <button
                 type="button"
@@ -521,12 +536,8 @@
               </button>
             </div>
 
-            <!-- タイムテーブル一覧コンテナ -->
-            <div id="scheduleListContainer" class="space-y-6">
-              <!-- JSで全24作品を自動描画 -->
-            </div>
+            <div id="scheduleListContainer" class="space-y-6"></div>
 
-            <!-- 注記 -->
             <p class="mt-6 text-[11px] sm:text-xs text-sumi-soft bg-washi-warm border border-kin/40 rounded-xl px-4 py-3 leading-relaxed">
               ※全作品「編成確定」・作品間は最大30秒（CM30秒／転換幕間15秒）で算出しています。転換映像が入る箇所では予定より前後する場合があります。
             </p>
@@ -540,7 +551,6 @@
       <div class="max-w-5xl mx-auto">
         <div class="washi-panel rounded-3xl overflow-hidden">
 
-          <!-- お年玉プレゼント 統一ヘッダー帯（赤・青海波） -->
           <div
             data-unified-header
             class="section-header-base px-5 sm:px-8 py-6 sm:py-8 border-b-2 border-kin-light text-center text-washi"
@@ -557,7 +567,6 @@
           </div>
 
           <div class="p-4 sm:p-7">
-            <!-- お年玉総まとめ画像プレビュー枠（presents.jpg 等配置時のみ表示） -->
             <div id="giftSummaryImageWrap" class="hidden mb-7 pb-7 border-b border-kin/40">
               <div class="flex items-center justify-between gap-2 mb-3">
                 <h3 class="font-serif font-extrabold text-sm sm:text-base text-sumi">
@@ -579,7 +588,6 @@
               </button>
             </div>
 
-            <!-- カテゴリ絞り込みタブ -->
             <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-6" role="tablist" aria-label="プレゼントカテゴリ絞り込み">
               <button
                 type="button"
@@ -623,10 +631,7 @@
               </button>
             </div>
 
-            <!-- プレゼントカードグリッド（メインパートナーは独立全幅段で並列しない） -->
-            <div id="sponsorsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-              <!-- JSで全16団体を自動描画 -->
-            </div>
+            <div id="sponsorsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"></div>
           </div>
         </div>
       </div>
@@ -636,7 +641,6 @@
     <section id="howto" class="py-10 sm:py-14 px-3 sm:px-6">
       <div class="max-w-5xl mx-auto">
         <div class="washi-panel rounded-3xl overflow-hidden">
-          <!-- 応募方法 統一ヘッダー帯（赤・青海波） -->
           <div
             data-unified-header
             class="section-header-base px-5 sm:px-8 py-6 sm:py-7 border-b-2 border-kin-light text-center text-washi"
@@ -696,7 +700,7 @@
                 </a>
               </div>
               <p class="text-[11px] sm:text-xs text-amber-100/80 leading-relaxed max-w-2xl mx-auto">
-                ※詳細な応募条件・締切日時・当選発表方法および一部賞品の個別条件（VThanks登録・設定など）は、公式X（@MetaTheater_VR）の該当ポストを必ずご確認ください。
+                ※詳細な応募条件・締切日時・当選発表方法および一部賞品の個別条件（VThanks登録・投げサン受付設定など）は、公式X（@MetaTheater_VR）の該当ポストを必ずご確認ください。
               </p>
             </div>
           </div>
@@ -752,7 +756,7 @@
     </div>
   </div>
 
-  <!-- ==================== トーストメッセージ（alert不使用） ==================== -->
+  <!-- ==================== トーストメッセージ ==================== -->
   <div
     id="toastBox"
     class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-3 transition-all duration-300"
@@ -762,14 +766,11 @@
     </div>
   </div>
 
-  <!-- ==================== JavaScript（全機能・データ・エラー対策完備） ==================== -->
+  <!-- ==================== JavaScript ==================== -->
   <script>
     (function () {
       'use strict';
 
-      // ================================================================
-      // 1. 番組日時＆全24作品 確定タイムテーブルデータ
-      // ================================================================
       const EVENT_START_ISO = '2027-01-01T18:00:00+09:00';
       const EVENT_END_ISO = '2027-01-02T18:00:00+09:00';
 
@@ -804,7 +805,6 @@
       ];
 
       const SCHEDULE_DATA = [
-        // --- 元日夜（9作品） ---
         { no: '01', block: 'night', start: '18:00:00', end: '18:56:16', startIso: '2027-01-01T18:00:00+09:00', endIso: '2027-01-01T18:56:16+09:00', title: '砂の海 -小瓶の中の希望-', troupe: '劇団コネクトクルー' },
         { no: '02', block: 'night', start: '18:56:46', end: '19:54:17', startIso: '2027-01-01T18:56:46+09:00', endIso: '2027-01-01T19:54:17+09:00', title: '喜劇の森', troupe: '劇団テアドルチェ' },
         { no: '03', block: 'night', start: '19:54:47', end: '21:05:17', startIso: '2027-01-01T19:54:47+09:00', endIso: '2027-01-01T21:05:17+09:00', title: '花束を君に', troupe: 'VR劇団はなたば' },
@@ -815,7 +815,6 @@
         { no: '08', block: 'night', start: '01:10:45', end: '02:04:11', startIso: '2027-01-02T01:10:45+09:00', endIso: '2027-01-02T02:04:11+09:00', title: '終末ごはんは何食べたい？', troupe: 'SEISO NO OWARI' },
         { no: '09', block: 'night', start: '02:04:41', end: '02:45:31', startIso: '2027-01-02T02:04:41+09:00', endIso: '2027-01-02T02:45:31+09:00', title: 'メタシアター演劇祭2026特別公演『死神〜現代語訳版〜』', troupe: 'VR劇団 纏愚連-TenGuRen-' },
 
-        // --- 深夜〜早朝（9作品） ---
         { no: '10', block: 'midnight', start: '02:46:01', end: '03:09:44', startIso: '2027-01-02T02:46:01+09:00', endIso: '2027-01-02T03:09:44+09:00', title: 'こちら神経広報戦略課', troupe: 'A-Literary Works.' },
         { no: '11', block: 'midnight', start: '03:10:14', end: '03:29:09', startIso: '2027-01-02T03:10:14+09:00', endIso: '2027-01-02T03:29:09+09:00', title: 'カワイイ☆アバターバトル', troupe: 'ねるクリエイト' },
         { no: '12', block: 'midnight', start: '03:29:39', end: '04:33:01', startIso: '2027-01-02T03:29:39+09:00', endIso: '2027-01-02T04:33:01+09:00', title: '呪われ魔女と海賊一家', troupe: '呪われ魔女チーム' },
@@ -826,7 +825,6 @@
         { no: '17', block: 'midnight', start: '08:52:57', end: '10:11:31', startIso: '2027-01-02T08:52:57+09:00', endIso: '2027-01-02T10:11:31+09:00', title: 'ライト・ダンス・ドリーム', troupe: 'Cue:Re' },
         { no: '18', block: 'midnight', start: '10:12:01', end: '12:05:00', startIso: '2027-01-02T10:12:01+09:00', endIso: '2027-01-02T12:05:00+09:00', title: 'VR演劇『キリ』', troupe: 'しぬほど♥演劇団 つらこ組' },
 
-        // --- 2日日中〜夕方（6作品） ---
         { no: '19', block: 'day', start: '12:05:30', end: '13:13:56', startIso: '2027-01-02T12:05:30+09:00', endIso: '2027-01-02T13:13:56+09:00', title: '四畳半の銀河', troupe: '雅縁寝子座' },
         { no: '20', block: 'day', start: '13:14:26', end: '14:12:02', startIso: '2027-01-02T13:14:26+09:00', endIso: '2027-01-02T14:12:02+09:00', title: 'VRミュージカルwish〜clair de Lune〜', troupe: 'まとまよ' },
         { no: '21', block: 'day', start: '14:12:32', end: '14:31:37', startIso: '2027-01-02T14:12:32+09:00', endIso: '2027-01-02T14:31:37+09:00', title: '人生分岐堂', troupe: 'とらいあくと' },
@@ -835,9 +833,6 @@
         { no: '24', block: 'day', start: '17:15:04', end: '17:57:07', startIso: '2027-01-02T17:15:04+09:00', endIso: '2027-01-02T17:57:07+09:00', title: '3：うたかたのひび', troupe: 'コメディアス' }
       ];
 
-      // ================================================================
-      // 2. お年玉プレゼント協賛データ（全16団体・合計41名様）
-      // ================================================================
       const GIFT_CATEGORIES = {
         giftcard: { label: 'ギフトカード', badgeClass: 'bg-enji text-kin-pale' },
         fashion: { label: 'アバター衣装・ファッション', badgeClass: 'bg-amber-800 text-amber-50' },
@@ -846,7 +841,6 @@
       };
 
       const SPONSORS_DATA = [
-        // --- ギフトカード（計7名様） ---
         {
           id: 1,
           anchorId: 'partner-pico',
@@ -870,12 +864,10 @@
           name: '株式会社V',
           totalWinners: '3名様',
           items: [
-            { title: '1万円を当選者様にプレゼント', winners: '3名様' }
+            { title: '公式より1万円を当選者様に投げサン', winners: '3名様' }
           ],
-          note: '※要VThanks登録・設定'
+          note: '※ご応募には、VThanksへの登録と、投げサンを「受け付ける」に設定していただく必要があります。'
         },
-
-        // --- アバター衣装・ファッション（計17名様） ---
         {
           id: 3,
           anchorId: 'partner-nunupc',
@@ -960,8 +952,6 @@
           ],
           note: ''
         },
-
-        // --- ギミック・ツール・小物（計10名様） ---
         {
           id: 10,
           isMainPartner: false,
@@ -1009,8 +999,6 @@
           ],
           note: ''
         },
-
-        // --- 体験・クーポン（計7名様） ---
         {
           id: 14,
           isMainPartner: false,
@@ -1046,14 +1034,10 @@
         }
       ];
 
-      // 状態変数
       let activeSchedTab = 'all';
       let activeGiftCat = 'all';
       let toastTimer = null;
 
-      // ================================================================
-      // 3. ユーティリティ関数
-      // ================================================================
       function escapeHtml(str) {
         return String(str)
           .replace(/&/g, '&amp;')
@@ -1139,9 +1123,6 @@
         });
       }
 
-      // ================================================================
-      // 4. 高精細・金箔和紙背景＆全セクション統一ヘッダー画像ローダー
-      // ================================================================
       function loadBackgroundImageList(urls, index) {
         const bgLayer = document.getElementById('goldBgLayer');
         if (!bgLayer || index >= urls.length) {
@@ -1158,18 +1139,17 @@
         img.src = urls[index];
       }
 
-      // 全セクションヘッダーへ添付の青海波画像（AdobeStock_2221944784.jpeg）を一括適用
       function initUnifiedSectionHeaders() {
         const headerEls = document.querySelectorAll('[data-unified-header]');
         if (!headerEls.length) return;
 
         const candidates = [
-          './AdobeStock_2221944784.jpeg',
-          './AdobeStock_2221944784.jpg',
-          './AdobeStock_2221944784.JPEG',
           './header_bg.jpeg',
           './header_bg.jpg',
-          './header_bg.png'
+          './header_bg.png',
+          './AdobeStock_1986451654.jpeg',
+          './AdobeStock_1986451654.jpg',
+          './AdobeStock_1986451654.JPEG'
         ];
 
         function tryNext(idx) {
@@ -1190,9 +1170,6 @@
         tryNext(0);
       }
 
-      // ================================================================
-      // 5. 公式ロゴ（多拡張子対応＋黒背景のみ安全に自動透過描画）
-      // ================================================================
       function renderTransparentLogoFromSource(src, onErrorCallback) {
         const canvas = document.getElementById('officialLogoCanvas');
         const imgFallback = document.getElementById('officialLogoImgFallback');
@@ -1217,7 +1194,6 @@
             ctx.clearRect(0, 0, w, h);
             ctx.drawImage(img, 0, 0, w, h);
 
-            // 四隅が既に透過（PNG等）でなく黒背景の場合のみフラッドフィル透過を実行
             try {
               const imageData = ctx.getImageData(0, 0, w, h);
               const data = imageData.data;
@@ -1281,7 +1257,6 @@
                   if (y < h - 1) enqueueIfDark(x, y + 1);
                 }
 
-                // 輪郭1pxの黒フリンジを馴染ませるフェザリング処理
                 for (let y = 1; y < h - 1; y++) {
                   for (let x = 1; x < w - 1; x++) {
                     const idx = y * w + x;
@@ -1301,7 +1276,7 @@
                 ctx.putImageData(imageData, 0, 0);
               }
             } catch (pixelErr) {
-              // ピクセル読み取り制限時はそのままCanvas表示を継続
+              // ピクセル読み取り制限時はそのまま表示
             }
 
             canvas.classList.remove('hidden');
@@ -1347,9 +1322,6 @@
         tryLogo(0);
       }
 
-      // ================================================================
-      // 6. ヘッダーPV動画ループ再生（完全ミュート・枠なしオーバーレイ）
-      // ================================================================
       function initHeaderPvVideo() {
         const video = document.getElementById('headerPvVideo');
         const fallback = document.getElementById('pvFallback');
@@ -1423,9 +1395,6 @@
         loadVideoSource(['./pv.mp4', './pico24.mp4', './PV.mp4', './video_1.mp4'], 0);
       }
 
-      // ================================================================
-      // 7. ライブステータス（放送前カウントダウン／放送中NOW ON AIR自動判定）
-      // ================================================================
       function findCurrentAndNextShow(nowMs) {
         let current = null;
         let next = null;
@@ -1529,9 +1498,6 @@
           '<p class="text-xs sm:text-sm text-sumi-soft">お年玉プレゼント企画の当選発表や最新情報は公式X（@MetaTheater_VR）をご確認ください。</p>';
       }
 
-      // ================================================================
-      // 8. タイムスケジュール描画（検索なし・全24作品見やすい一覧リスト）
-      // ================================================================
       function renderSchedule() {
         const container = document.getElementById('scheduleListContainer');
         if (!container) return;
@@ -1614,9 +1580,6 @@
         container.innerHTML = html;
       }
 
-      // ================================================================
-      // 9. お年玉プレゼント協賛カード描画（メインパートナー独立段・PICO上→NUNUPC下）
-      // ================================================================
       function renderSponsors() {
         const grid = document.getElementById('sponsorsGrid');
         if (!grid) return;
@@ -1725,9 +1688,6 @@
         });
       }
 
-      // ================================================================
-      // 10. 画像拡大モーダル＆任意まとめ画像の自動表示
-      // ================================================================
       function openLightbox(src, alt) {
         const modal = document.getElementById('imageLightbox');
         const img = document.getElementById('lightboxImg');
@@ -1776,11 +1736,7 @@
         });
       }
 
-      // ================================================================
-      // 11. 初期化・イベントバインド
-      // ================================================================
       function initApp() {
-        // 金箔和紙背景＆全セクション統一ヘッダー画像（AdobeStock_2221944784.jpeg）＆公式ロゴ初期化
         loadBackgroundImageList([
           './bg_gold.jpg',
           './bg_gold.jpeg',
@@ -1790,16 +1746,12 @@
         ], 0);
         initUnifiedSectionHeaders();
         initOfficialLogo();
-
-        // ヘッダーPV動画初期化
         initHeaderPvVideo();
 
-        // コンテンツ初回描画
         updateLiveStatus();
         renderSchedule();
         renderSponsors();
 
-        // キャッシュ済みのパートナーロゴが表示されるよう保険チェック
         document.querySelectorAll('img[data-partner-logo]').forEach(function (imgEl) {
           if (imgEl.complete && imgEl.naturalWidth > 0) {
             imgEl.classList.remove('hidden');
@@ -1807,12 +1759,9 @@
           }
         });
 
-        // 1秒ごとにカウントダウン＆ON AIR状態更新
         setInterval(updateLiveStatus, 1000);
-        // 30秒ごとにスケジュール一覧のON AIRハイライト更新
         setInterval(renderSchedule, 30000);
 
-        // お年玉総まとめ画像モーダル設定（タイムテーブル画像は撤去済み）
         setupOptionalSummaryImage('giftSummaryImageWrap', 'giftSummaryImage', 'giftSummaryImageBtn', [
           './presents.jpg',
           './presents.jpeg',
@@ -1834,7 +1783,6 @@
           if (ev.key === 'Escape') closeLightbox();
         });
 
-        // ハッシュタグコピー
         const copyHashtagBtn = document.getElementById('copyHashtagBtn');
         if (copyHashtagBtn) {
           copyHashtagBtn.addEventListener('click', function () {
@@ -1842,7 +1790,6 @@
           });
         }
 
-        // タイムスケジュール時間帯タブ切替
         document.querySelectorAll('.sched-tab-btn').forEach(function (btn) {
           btn.addEventListener('click', function () {
             activeSchedTab = btn.getAttribute('data-sched-tab') || 'all';
@@ -1851,7 +1798,6 @@
           });
         });
 
-        // お年玉プレゼントカテゴリタブ切替
         document.querySelectorAll('.gift-cat-btn').forEach(function (btn) {
           btn.addEventListener('click', function () {
             activeGiftCat = btn.getAttribute('data-gift-cat') || 'all';
