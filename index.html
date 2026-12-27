@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>24時間VR演劇充｜2027年元日 24時間ノンストップVR演劇特番 公式特設サイト</title>
+  <meta name="description" content="2027年1月1日(金)18:00〜1月2日(土)18:00、VRC放送局にてYouTube生配信！全24作品のVR演劇を一挙放送＆総勢16団体・合計41名様に当たる超豪華お年玉プレゼント企画開催。" />
+
+  <!-- OGP / Xシェア用メタタグ（GitHub Pages公開後にog:imageを本番URLにするとカード表示されます） -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="24時間VR演劇充 公式特設サイト" />
+  <meta property="og:title" content="24時間VR演劇充｜2027年元日 24時間ノンストップVR演劇特番" />
+  <meta property="og:description" content="2027年1月1日(金)18:00〜1月2日(土)18:00、VRC放送局にてYouTube生配信！全24作品一挙放送＆総勢16団体・合計41名様お年玉プレゼント企画開催。" />
+  <meta property="og:image" content="./logo.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@MetaTheater_VR" />
+
+  <!-- Google Fonts: 和モダン・祝祭感のある明朝体＆視認性の高いゴシック体 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans JP"', '"Inter"', 'sans-serif'],
+            serif: ['"Shippori Mincho"', 'serif'],
+            mono: ['"Inter"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            enji: {
+              DEFAULT: '#8b161b',
+              dark: '#5b0c10',
+              light: '#b8242b',
+            },
+            kin: {
+              DEFAULT: '#c89b3c',
+              light: '#ebd07c',
+              pale: '#f8eab7',
+              dark: '#8d6516',
+            },
+            washi: {
+              DEFAULT: '#fffcf5',
+              warm: '#fbf3e0',
+            },
+            sumi: {
+              DEFAULT: '#241a15',
+              soft: '#57463d',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* 金箔和紙テクスチャ固定背景（実画像優先・未配置時はCanvas生成の金砂子テクスチャを自動適用） */
+    body {
+      background-color: #d9a73e;
+      background-image:
+        radial-gradient(circle at 20% 10%, rgba(255, 246, 200, 0.45), transparent 55%),
+        radial-gradient(circle at 80% 90%, rgba(168, 108, 14, 0.35), transparent 60%),
+        linear-gradient(135deg, #f3d26f 0%, #dfb044 45%, #c58d26 100%);
+      background-attachment: fixed;
+      background-size: cover;
+      background-position: center;
+      color: #241a15;
+      overflow-x: hidden;
+    }
+
+    body.has-gold-bg {
+      background-image: var(--gold-bg-url);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    /* 青海波アクセント帯 */
+    .seigaiha-band {
+      background-image: radial-gradient(circle at 100% 150%, rgba(248, 234, 183, 0.16) 24%, transparent 25%, transparent 28%, rgba(248, 234, 183, 0.14) 29%, rgba(248, 234, 183, 0.14) 36%, transparent 36%, transparent 40%, rgba(248, 234, 183, 0.12) 41%, rgba(248, 234, 183, 0.12) 45%, transparent 46%),
+                        radial-gradient(circle at 0 150%, rgba(248, 234, 183, 0.16) 24%, transparent 25%, transparent 28%, rgba(248, 234, 183, 0.14) 29%, rgba(248, 234, 183, 0.14) 36%, transparent 36%, transparent 40%, rgba(248, 234, 183, 0.12) 41%, rgba(248, 234, 183, 0.12) 45%, transparent 46%);
+      background-size: 44px 22px;
+    }
+
+    /* 劇場二重金縁パネル */
+    .washi-panel {
+      background: rgba(255, 252, 245, 0.94);
+      border: 2px solid #c89b3c;
+      box-shadow:
+        0 14px 36px rgba(68, 35, 8, 0.18),
+        inset 0 0 0 3px rgba(255, 252, 245, 0.9),
+        inset 0 0 0 4.5px rgba(139, 22, 27, 0.22);
+    }
+
+    /* PVステージ枠（16:9・完全ミュート・クロップなし） */
+    .pv-stage-frame {
+      background: linear-gradient(135deg, #5b0c10 0%, #8b161b 50%, #5b0c10 100%);
+      border: 3px solid #f8eab7;
+      box-shadow:
+        0 20px 50px rgba(45, 16, 4, 0.35),
+        0 0 0 2px #8d6516;
+    }
+
+    /* 公式ロゴのドロップシャドウ */
+    .logo-drop-shadow {
+      filter: drop-shadow(0 10px 22px rgba(42, 14, 4, 0.45));
+    }
+
+    /* 放送中パルスアニメーション */
+    @keyframes livePulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.55; }
+    }
+    .live-dot {
+      animation: livePulse 1.4s ease-in-out infinite;
+    }
+
+    /* モバイルのスクロールバー非表示（タブ用） */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-enji selection:text-washi">
+
+  <main id="top" class="relative pb-24">
+
+    <!-- ==================== ヒーロー＆ヘッダーPVループステージ ==================== -->
+    <section class="pt-5 sm:pt-8 pb-10 sm:pb-14 px-3 sm:px-6">
+      <div class="max-w-5xl mx-auto">
+
+        <!-- 16:9 ヘッダーPVループ再生枠（完全ミュート・中央オーバーレイなし・クロップなし） -->
+        <div class="pv-stage-frame rounded-2xl sm:rounded-3xl p-2 sm:p-3 mb-7 sm:mb-9">
+          <div
+            class="relative w-full aspect-video rounded-xl sm:rounded-2xl overflow-hidden bg-black flex items-center justify-center"
+          >
+            <!-- 実動画プレイヤー（ミュート・自動再生・ループ固定） -->
+            <video
+              id="headerPvVideo"
+              class="w-full h-full object-contain hidden"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="auto"
+              aria-label="24時間VR演劇充 プロモーション映像（ミュート・ループ再生）"
+            ></video>
+
+            <!-- 動画読み込み中・非対応ブラウザ向け待機スクリーン -->
+            <div
+              id="pvFallback"
+              class="w-full h-full flex flex-col items-center justify-center text-center px-4 sm:px-8 py-4 bg-gradient-to-br from-[#2a0a0c] via-[#4c1014] to-[#1a0808] text-washi select-none"
+            >
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-kin-pale/15 border border-kin-light/50 text-kin-pale text-[10px] sm:text-xs font-extrabold tracking-widest mb-2 sm:mb-3">
+                🎍 2027 NEW YEAR SPECIAL
+              </span>
+              <p class="font-serif font-extrabold text-lg sm:text-3xl md:text-4xl text-kin-pale leading-snug mb-2">
+                2027年もVR演劇が流行る
+              </p>
+              <p class="text-xs sm:text-sm text-amber-100/90 max-w-md leading-relaxed">
+                2027年1月1日(金) 18:00 ～ 1月2日(土) 18:00 ｜ 24時間一挙放送
+              </p>
+            </div>
+
+            <!-- 右下の控えめなミュートバッジ＆再生/一時停止ボタン（中央の映像を妨げない位置） -->
+            <div
+              id="pvControls"
+              class="hidden absolute bottom-2.5 right-2.5 sm:bottom-3.5 sm:right-3.5 z-10 flex items-center gap-1.5"
+            >
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/70 border border-kin-light/50 text-kin-pale text-[10px] sm:text-xs font-bold backdrop-blur-sm">
+                🔇 LOOP PV
+              </span>
+              <button
+                id="pvToggleBtn"
+                type="button"
+                aria-label="動画を一時停止または再生"
+                class="inline-flex items-center justify-center px-2.5 py-1 rounded-full bg-black/75 hover:bg-enji border border-kin-light/60 text-white text-[10px] sm:text-xs font-bold backdrop-blur-sm transition"
+              >
+                ⏸ 一時停止
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ヒーローメインデッキ：公式ロゴ＋日時＋カウントダウン/ON AIR＋導線 -->
+        <div class="washi-panel rounded-3xl px-4 sm:px-8 md:px-10 py-7 sm:py-10 text-center relative overflow-hidden">
+          <!-- 上部祝祭リボン帯 -->
+          <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-enji text-kin-pale text-xs sm:text-sm font-extrabold tracking-wider shadow mb-5">
+            <span>🎍 2027年 お正月特別番組</span>
+            <span class="text-kin-light/60">|</span>
+            <span>一般社団法人メタシアター主催</span>
+          </div>
+
+          <!-- 公式ロゴ表示エリア（24VR_1_2.jpg の四隅黒背景を自動透過＋フォールバックSVG） -->
+          <div class="flex flex-col items-center justify-center mb-5">
+            <canvas
+              id="officialLogoCanvas"
+              class="hidden max-w-[260px] sm:max-w-[330px] md:max-w-[370px] w-full h-auto logo-drop-shadow"
+              aria-label="24時間VR演劇充 公式ロゴ"
+            ></canvas>
+
+            <!-- ロゴ画像未配置時の高品質SVGフォールバック -->
+            <div id="officialLogoFallback" class="max-w-[340px] sm:max-w-[400px] w-full mx-auto py-2">
+              <div class="rounded-3xl bg-gradient-to-b from-[#3d0a0c] via-[#7a1217] to-[#260607] border-4 border-kin-light px-6 py-5 shadow-xl relative overflow-hidden">
+                <div class="text-[11px] font-extrabold tracking-[0.25em] text-kin-pale mb-1">2027 NEW YEAR SPECIAL</div>
+                <div class="font-serif font-extrabold text-4xl sm:text-5xl text-transparent bg-clip-text bg-gradient-to-b from-[#fff7c8] via-[#f2c652] to-[#c78617] leading-none">
+                  24時間
+                </div>
+                <div class="font-sans font-black italic text-3xl sm:text-4xl text-white tracking-wider my-0.5 drop-shadow">
+                  VR
+                </div>
+                <div class="font-serif font-extrabold text-3xl sm:text-4xl text-white tracking-widest leading-none">
+                  演劇<span class="text-kin-pale">充</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h1 class="font-serif font-extrabold text-xl sm:text-3xl md:text-4xl text-sumi leading-snug mb-3">
+            24時間ノンストップVR演劇特番<br class="sm:hidden" />
+            <span class="text-enji">全24作品一挙放送</span>
+          </h1>
+
+          <!-- 開催日時＆配信場所バナー -->
+          <div class="max-w-3xl mx-auto rounded-2xl bg-enji-dark seigaiha-band border-2 border-kin-light px-4 sm:px-6 py-3.5 text-washi shadow-md mb-6">
+            <p class="font-mono font-extrabold text-sm sm:text-lg md:text-xl text-kin-pale tracking-wide">
+              2027年1月1日(金) 18:00 ～ 1月2日(土) 18:00
+            </p>
+            <p class="text-xs sm:text-sm text-amber-100 mt-1 font-medium">
+              配信チャンネル：<strong class="text-white">VRC放送局（YouTube生配信）</strong> ／ アーカイブなし・リアルタイム限定
+            </p>
+          </div>
+
+          <!-- ライブステータス／カウントダウンウィジェット -->
+          <div id="liveStatusBox" class="max-w-2xl mx-auto rounded-2xl bg-washi-warm border-2 border-kin/70 px-4 sm:px-6 py-4 mb-7 shadow-inner">
+            <!-- JSによりカウントダウンまたはNOW ON AIRを自動描画 -->
+            <p class="text-xs font-bold text-enji">ステータスを読み込み中...</p>
+          </div>
+
+          <!-- 主要アクションボタン -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+            <a
+              href="#schedule"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-enji-dark via-enji to-enji-light text-white font-serif font-extrabold text-sm sm:text-base border-2 border-kin-light shadow-lg hover:brightness-110 transition"
+            >
+              <span>🎭</span>
+              <span>全24作品タイムテーブル</span>
+            </a>
+            <a
+              href="#gifts"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-kin-dark via-kin to-kin-dark text-white font-serif font-extrabold text-sm sm:text-base border-2 border-kin-pale shadow-lg hover:brightness-110 transition"
+            >
+              <span>🎁</span>
+              <span>お年玉プレゼント（41名様）</span>
+            </a>
+            <button
+              id="copyHashtagBtn"
+              type="button"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white text-sumi font-bold text-sm border-2 border-kin shadow hover:bg-washi-warm transition"
+            >
+              <span>#</span>
+              <span>#24時間VR演劇充 をコピー</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 番組概要＆メインパートナー ==================== -->
+    <section id="about" class="py-10 sm:py-14 px-3 sm:px-6">
+      <div class="max-w-5xl mx-auto space-y-8">
+
+        <!-- 番組概要カード -->
+        <div class="washi-panel rounded-3xl p-6 sm:p-9">
+          <div class="text-center mb-7">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-enji/10 text-enji font-extrabold text-xs tracking-widest mb-2">
+              ABOUT THE SPECIAL
+            </span>
+            <h2 class="font-serif font-extrabold text-2xl sm:text-3xl text-sumi">
+              お正月はVR演劇に浸る24時間
+            </h2>
+            <!-- 紅白水引モチーフ区切り線 -->
+            <div class="flex justify-center mt-3" aria-hidden="true">
+              <svg class="w-48 h-4" viewBox="0 0 240 16" fill="none">
+                <path d="M4 8 H96" stroke="#c89b3c" stroke-width="2" stroke-linecap="round" />
+                <path d="M144 8 H236" stroke="#c89b3c" stroke-width="2" stroke-linecap="round" />
+                <circle cx="120" cy="8" r="5" fill="#8b161b" stroke="#f8eab7" stroke-width="2" />
+                <circle cx="107" cy="8" r="3" fill="#c89b3c" />
+                <circle cx="133" cy="8" r="3" fill="#c89b3c" />
+              </svg>
+            </div>
+          </div>
+
+          <p class="text-sm sm:text-base text-sumi-soft leading-relaxed max-w-3xl mx-auto text-center mb-8">
+            <strong class="text-sumi">『24時間VR演劇充』</strong>は、2027年元日の夜18時から翌1月2日18時まで、VR空間で活動する個性豊かな劇団・クリエイターの過去公演映像を一挙にお届けするお正月特別生配信です。アーカイブは残らないリアルタイム限定上映。ぜひYouTubeチャットやX（<span class="font-bold text-enji">#24時間VR演劇充</span>）で感想を語り合いながらお楽しみください！
+          </p>
+
+          <!-- 3つの見どころ指標 -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="rounded-2xl bg-washi-warm border border-kin/60 p-5 text-center">
+              <div class="font-serif font-extrabold text-3xl sm:text-4xl text-enji mb-1">24時間</div>
+              <div class="font-bold text-sm text-sumi mb-1">元日18時から連続生配信</div>
+              <p class="text-xs text-sumi-soft">アーカイブなし・一期一会のオンライン観劇体験</p>
+            </div>
+            <div class="rounded-2xl bg-washi-warm border border-kin/60 p-5 text-center">
+              <div class="font-serif font-extrabold text-3xl sm:text-4xl text-enji mb-1">全24作品</div>
+              <div class="font-bold text-sm text-sumi mb-1">編成確定ラインナップ</div>
+              <p class="text-xs text-sumi-soft">朗読・ミュージカル・コメディ・コラボ公演まで網羅</p>
+            </div>
+            <div class="rounded-2xl bg-washi-warm border border-kin/60 p-5 text-center">
+              <div class="font-serif font-extrabold text-3xl sm:text-4xl text-enji mb-1">41名様</div>
+              <div class="font-bold text-sm text-sumi mb-1">総勢16団体のお年玉企画</div>
+              <p class="text-xs text-sumi-soft">ギフトカード・3D衣装・ツール・体験クーポンが当たる</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- メインパートナー独立セクション（並列しない・PICOが上 → NUNUPCが下） -->
+        <div id="partners" class="washi-panel rounded-3xl p-6 sm:p-9">
+          <div class="text-center mb-6">
+            <span class="inline-block px-4 py-1 rounded-full bg-enji text-kin-pale font-extrabold text-xs tracking-widest mb-2 shadow-sm">
+              👑 MAIN PARTNERS
+            </span>
+            <h2 class="font-serif font-extrabold text-2xl sm:text-3xl text-sumi">
+              メインパートナーのご紹介
+            </h2>
+            <p class="text-xs sm:text-sm text-sumi-soft mt-1.5">
+              本特番および超豪華お年玉プレゼント企画を強力にご支援いただいております。
+            </p>
+          </div>
+
+          <!-- 並列しない縦積み構成（1社＝1段の大型独立カード） -->
+          <div class="space-y-5">
+
+            <!-- メインパートナー①：PICO Technology Japan株式会社（上段） -->
+            <div class="rounded-2xl bg-gradient-to-r from-sumi via-[#3d1417] to-enji-dark border-2 border-kin-light p-5 sm:p-7 text-washi shadow-xl">
+              <div class="flex flex-col md:flex-row items-center justify-between gap-5">
+                <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 text-center sm:text-left min-w-0">
+                  <!-- 白ベースロゴプレート（pico_logo.png 優先＋高品質SVGフォールバック） -->
+                  <div class="w-48 sm:w-52 h-22 sm:h-24 rounded-2xl bg-white border-2 border-kin-light px-5 py-3 flex items-center justify-center shadow-lg flex-shrink-0 overflow-hidden">
+                    <img
+                      data-partner-logo="pico"
+                      src="./pico_logo.png"
+                      alt="PICO Technology Japan株式会社 ロゴ"
+                      onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');"
+                      onerror="this.onerror=null; this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                      class="hidden max-h-14 max-w-full object-contain"
+                    />
+                    <svg class="w-full h-auto max-h-11 text-black" viewBox="0 0 260 64" fill="none" aria-label="PICO">
+                      <circle cx="34" cy="32" r="24" stroke="#000000" stroke-width="6" />
+                      <path d="M13 24 C28 16, 40 24, 48 52" stroke="#000000" stroke-width="5.5" stroke-linecap="round" />
+                      <circle cx="24" cy="34" r="3.8" fill="#000000" />
+                      <text x="74" y="46" fill="#000000" font-family="'Inter','Noto Sans JP',sans-serif" font-weight="800" font-size="42" letter-spacing="4">PICO</text>
+                    </svg>
+                  </div>
+                  <div class="min-w-0">
+                    <span class="inline-block px-3 py-0.5 rounded-full bg-kin-pale text-sumi text-[11px] font-black tracking-widest mb-2">
+                      👑 MAIN PARTNER
+                    </span>
+                    <h3 class="font-serif font-extrabold text-xl sm:text-2xl text-kin-pale leading-snug">
+                      PICO Technology Japan株式会社
+                    </h3>
+                    <p class="text-xs sm:text-sm text-amber-100/95 mt-1.5 leading-relaxed">
+                      お年玉プレゼント企画として<strong class="text-white">「Amazonギフトカード 15,000円分（4名様・総額60,000円分）」</strong>をご提供いただいております。
+                    </p>
+                  </div>
+                </div>
+                <a
+                  href="#partner-pico"
+                  class="w-full md:w-auto text-center px-5 py-3 rounded-xl bg-kin-pale text-sumi border-2 border-white font-serif font-extrabold text-xs sm:text-sm shadow hover:brightness-105 transition whitespace-nowrap flex-shrink-0"
+                >
+                  プレゼント詳細 ↓
+                </a>
+              </div>
+            </div>
+
+            <!-- メインパートナー②：NUNUPC（下段） -->
+            <div class="rounded-2xl bg-gradient-to-r from-enji-dark via-enji to-enji-dark border-2 border-kin-pale p-5 sm:p-7 text-washi shadow-xl">
+              <div class="flex flex-col md:flex-row items-center justify-between gap-5">
+                <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 text-center sm:text-left min-w-0">
+                  <!-- 白ベースロゴプレート（nunupc_logo.png 優先＋高品質SVGフォールバック） -->
+                  <div class="w-48 sm:w-52 h-22 sm:h-24 rounded-2xl bg-white border-2 border-kin-pale px-5 py-3 flex items-center justify-center shadow-lg flex-shrink-0 overflow-hidden">
+                    <img
+                      data-partner-logo="nunupc"
+                      src="./nunupc_logo.png"
+                      alt="NUNUPC ロゴ"
+                      onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');"
+                      onerror="this.onerror=null; this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                      class="hidden max-h-14 max-w-full object-contain"
+                    />
+                    <svg class="w-full h-auto max-h-11 text-black" viewBox="0 0 280 56" fill="currentColor" aria-label="NUNUPC">
+                      <text x="140" y="40" text-anchor="middle" font-family="'Inter','Noto Sans JP',sans-serif" font-weight="800" font-size="38" letter-spacing="4">NUNUPC</text>
+                    </svg>
+                  </div>
+                  <div class="min-w-0">
+                    <span class="inline-block px-3 py-0.5 rounded-full bg-kin-pale text-sumi text-[11px] font-black tracking-widest mb-2">
+                      👑 MAIN PARTNER
+                    </span>
+                    <h3 class="font-serif font-extrabold text-xl sm:text-2xl text-white leading-snug">
+                      NUNUPC
+                    </h3>
+                    <p class="text-xs sm:text-sm text-amber-100/95 mt-1.5 leading-relaxed">
+                      お年玉プレゼント企画として<strong class="text-white">「エプロン3D衣装（しなの対応）」「ギミック付きトートバッグ 3Dモデル」</strong>（各1名様・計2名様）をご提供いただいております。
+                    </p>
+                  </div>
+                </div>
+                <a
+                  href="#partner-nunupc"
+                  class="w-full md:w-auto text-center px-5 py-3 rounded-xl bg-washi text-sumi border-2 border-kin-pale font-serif font-extrabold text-xs sm:text-sm shadow hover:bg-kin-pale transition whitespace-nowrap flex-shrink-0"
+                >
+                  プレゼント詳細 ↓
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 放送タイムスケジュール（全24作品・検索なし一覧） ==================== -->
+    <section id="schedule" class="py-10 sm:py-14 px-3 sm:px-6">
+      <div class="max-w-5xl mx-auto">
+        <div class="washi-panel rounded-3xl overflow-hidden">
+
+          <!-- セクションヘッダー帯 -->
+          <div class="bg-enji-dark seigaiha-band px-5 sm:px-8 py-6 sm:py-7 border-b-2 border-kin-light text-washi">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                  <span class="inline-block px-3 py-0.5 rounded-full bg-kin-pale text-sumi text-[11px] font-black tracking-widest">
+                    TIME TABLE
+                  </span>
+                  <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400 text-sumi text-[11px] font-extrabold">
+                    編成確定
+                  </span>
+                </div>
+                <h2 class="font-serif font-extrabold text-2xl sm:text-3xl text-kin-pale">
+                  放送タイムテーブル一覧
+                </h2>
+                <p class="text-xs sm:text-sm text-amber-100/90 mt-1">
+                  1月1日 18:00 ～ 1月2日 17:57 ｜ 全24作品
+                </p>
+              </div>
+              <div class="inline-flex items-center self-start sm:self-end px-3 py-1.5 rounded-xl bg-black/30 border border-kin-light/40 text-amber-100 text-[11px] sm:text-xs font-bold">
+                作品間 転換・CM枠（30秒計算）
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-7">
+            <!-- 時間帯フィルタータブ（検索欄なし・すっきり一覧表示） -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-5" role="tablist" aria-label="時間帯で絞り込み">
+              <button
+                type="button"
+                data-sched-tab="all"
+                class="sched-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold border-2 transition whitespace-nowrap bg-enji text-white border-enji shadow"
+              >
+                すべて（24作品）
+              </button>
+              <button
+                type="button"
+                data-sched-tab="night"
+                class="sched-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 transition whitespace-nowrap bg-white text-indigo-800 border-indigo-200 hover:border-indigo-500"
+              >
+                元日夜（9作品）
+              </button>
+              <button
+                type="button"
+                data-sched-tab="midnight"
+                class="sched-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 transition whitespace-nowrap bg-white text-teal-800 border-teal-200 hover:border-teal-500"
+              >
+                深夜〜早朝（9作品）
+              </button>
+              <button
+                type="button"
+                data-sched-tab="day"
+                class="sched-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 transition whitespace-nowrap bg-white text-amber-900 border-amber-300 hover:border-amber-600"
+              >
+                2日日中〜夕方（6作品）
+              </button>
+            </div>
+
+            <!-- タイムテーブル一覧コンテナ -->
+            <div id="scheduleListContainer" class="space-y-6">
+              <!-- JSで全24作品を自動描画 -->
+            </div>
+
+            <!-- 注記 -->
+            <p class="mt-6 text-[11px] sm:text-xs text-sumi-soft bg-washi-warm border border-kin/40 rounded-xl px-4 py-3 leading-relaxed">
+              ※全作品「編成確定」・作品間は最大30秒（CM30秒／転換幕間15秒）で算出しています。転換映像が入る箇所では予定より前後する場合があります。
+            </p>
+
+            <!-- タイムテーブル公式画像プレビュー枠（timetable.png 配置時のみ表示） -->
+            <div id="scheduleSummaryImageWrap" class="hidden mt-6 pt-6 border-t border-kin/40">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <h3 class="font-serif font-extrabold text-sm sm:text-base text-sumi">
+                  🖼️ 保存用タイムテーブル画像（クリックで拡大）
+                </h3>
+                <span class="text-[11px] font-bold text-enji">タップで拡大表示</span>
+              </div>
+              <button
+                type="button"
+                id="scheduleSummaryImageBtn"
+                class="block w-full max-w-md mx-auto rounded-2xl overflow-hidden border-2 border-kin shadow-md hover:shadow-xl transition group"
+              >
+                <img
+                  id="scheduleSummaryImage"
+                  src="./timetable.png"
+                  alt="24時間VR演劇充 編成確定タイムテーブル一覧画像"
+                  class="w-full h-auto object-contain group-hover:scale-[1.01] transition"
+                />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 超豪華お年玉プレゼント（総勢16団体・合計41名様） ==================== -->
+    <section id="gifts" class="py-10 sm:py-14 px-3 sm:px-6">
+      <div class="max-w-5xl mx-auto">
+        <div class="washi-panel rounded-3xl overflow-hidden">
+
+          <!-- お年玉プレゼント見出し帯 -->
+          <div class="bg-gradient-to-r from-enji-dark via-enji to-enji-dark seigaiha-band px-5 sm:px-8 py-6 sm:py-8 border-b-2 border-kin-light text-center text-washi">
+            <span class="inline-block px-4 py-1 rounded-full bg-kin-pale text-sumi text-xs font-black tracking-widest mb-2 shadow">
+              🎍 総勢16団体・合計41名様に当たる！
+            </span>
+            <h2 class="font-serif font-extrabold text-2xl sm:text-4xl text-kin-pale drop-shadow">
+              超豪華お年玉プレゼント一覧
+            </h2>
+            <p class="text-xs sm:text-sm text-amber-100 mt-2 max-w-2xl mx-auto">
+              メインパートナー2社をはじめ、VRカルチャーを支える全16団体様より豪華賞品をご提供いただきました！
+            </p>
+          </div>
+
+          <div class="p-4 sm:p-7">
+            <!-- お年玉総まとめ画像プレビュー枠（presents.jpg 配置時のみ表示） -->
+            <div id="giftSummaryImageWrap" class="hidden mb-7 pb-7 border-b border-kin/40">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <h3 class="font-serif font-extrabold text-sm sm:text-base text-sumi">
+                  🖼️ お年玉プレゼント総まとめ画像（クリックで拡大）
+                </h3>
+                <span class="text-[11px] font-bold text-enji">タップで拡大表示</span>
+              </div>
+              <button
+                type="button"
+                id="giftSummaryImageBtn"
+                class="block w-full max-w-lg mx-auto rounded-2xl overflow-hidden border-2 border-kin shadow-md hover:shadow-xl transition group"
+              >
+                <img
+                  id="giftSummaryImage"
+                  src="./presents.jpg"
+                  alt="24時間VR演劇充 超豪華お年玉プレゼント総まとめ画像"
+                  class="w-full h-auto object-contain group-hover:scale-[1.01] transition"
+                />
+              </button>
+            </div>
+
+            <!-- カテゴリ絞り込みタブ -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-6" role="tablist" aria-label="プレゼントカテゴリ絞り込み">
+              <button
+                type="button"
+                data-gift-cat="all"
+                class="gift-cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold border-2 transition whitespace-nowrap bg-enji text-white border-enji shadow"
+              >
+                すべて（16団体・41名様）
+              </button>
+              <button
+                type="button"
+                data-gift-cat="giftcard"
+                class="gift-cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 transition whitespace-nowrap bg-white text-enji border-enji/30 hover:border-enji"
+              >
+                ギフトカード（計7名様）
+              </button>
+              <button
+                type="button"
+                data-gift-cat="fashion"
+                class="gift-cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 transition whitespace-nowrap bg-white text-amber-900 border-amber-300 hover:border-amber-600"
+              >
+                アバター衣装・ファッション（計17名様）
+              </button>
+              <button
+                type="button"
+                data-gift-cat="gimmick"
+                class="gift-cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 transition whitespace-nowrap bg-white text-slate-800 border-slate-300 hover:border-slate-600"
+              >
+                ギミック・ツール・小物（計10名様）
+              </button>
+              <button
+                type="button"
+                data-gift-cat="coupon"
+                class="gift-cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 transition whitespace-nowrap bg-white text-emerald-900 border-emerald-300 hover:border-emerald-600"
+              >
+                体験・クーポン（計7名様）
+              </button>
+            </div>
+
+            <!-- プレゼントカードグリッド（メインパートナーは独立全幅段で並列しない） -->
+            <div id="sponsorsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+              <!-- JSで全16団体を自動描画 -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 応募方法（簡単2ステップ） ==================== -->
+    <section id="howto" class="py-10 sm:py-14 px-3 sm:px-6">
+      <div class="max-w-5xl mx-auto">
+        <div class="rounded-3xl bg-gradient-to-br from-enji-dark via-enji to-enji-dark seigaiha-band border-2 border-kin-light p-6 sm:p-10 text-washi shadow-2xl">
+          <div class="text-center mb-7">
+            <span class="inline-block px-4 py-1 rounded-full bg-kin-pale text-sumi font-black text-xs tracking-widest mb-2">
+              HOW TO ENTER
+            </span>
+            <h2 class="font-serif font-extrabold text-2xl sm:text-3xl text-kin-pale">
+              【応募方法】簡単2ステップ！
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 max-w-3xl mx-auto mb-7">
+            <div class="rounded-2xl bg-black/30 border border-kin-light/50 p-5 sm:p-6 flex items-start gap-4">
+              <div class="w-11 h-11 rounded-full bg-kin-pale text-sumi font-mono font-black text-xl flex items-center justify-center flex-shrink-0 shadow">
+                1
+              </div>
+              <div>
+                <h3 class="font-serif font-extrabold text-lg text-kin-pale mb-1">
+                  公式Xをフォロー
+                </h3>
+                <p class="text-xs sm:text-sm text-amber-100/95 leading-relaxed">
+                  一般社団法人メタシアター公式アカウント（<strong class="text-white">@MetaTheater_VR</strong>）をフォローしてください。
+                </p>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-black/30 border border-kin-light/50 p-5 sm:p-6 flex items-start gap-4">
+              <div class="w-11 h-11 rounded-full bg-kin-pale text-sumi font-mono font-black text-xl flex items-center justify-center flex-shrink-0 shadow">
+                2
+              </div>
+              <div>
+                <h3 class="font-serif font-extrabold text-lg text-kin-pale mb-1">
+                  該当ポストをリポスト（RP）
+                </h3>
+                <p class="text-xs sm:text-sm text-amber-100/95 leading-relaxed">
+                  欲しいプレゼントの該当キャンペーンポストをリポスト（RP）するだけで応募完了です！
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center space-y-4">
+            <div class="inline-block px-5 py-2 rounded-full bg-kin-pale/15 border border-kin-pale/60 text-kin-pale font-serif font-extrabold text-sm sm:text-base">
+              ★ 複数プレゼントへの応募も大歓迎！ ★
+            </div>
+            <div>
+              <a
+                href="https://x.com/MetaTheater_VR"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-kin-pale text-sumi font-serif font-extrabold text-base sm:text-lg border-2 border-white shadow-xl hover:bg-white transition"
+              >
+                <span>𝕏</span>
+                <span>@MetaTheater_VR で応募ポストを見る</span>
+              </a>
+            </div>
+            <p class="text-[11px] sm:text-xs text-amber-100/80 leading-relaxed max-w-2xl mx-auto">
+              ※詳細な応募条件・締切日時・当選発表方法および一部賞品の個別条件（VThanks登録・設定など）は、公式X（@MetaTheater_VR）の該当ポストを必ずご確認ください。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== フッター ==================== -->
+  <footer class="bg-sumi text-amber-100/85 border-t-2 border-kin py-8 px-4">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="font-serif font-extrabold text-base text-kin-pale">24時間VR演劇充</p>
+        <p class="text-xs text-amber-100/70 mt-0.5">
+          主催：一般社団法人メタシアター ｜ 配信協力：VRC放送局
+        </p>
+      </div>
+      <div class="flex items-center gap-4 text-xs font-bold">
+        <a href="#top" class="hover:text-kin-pale transition">ページ上部へ ↑</a>
+        <a href="https://x.com/MetaTheater_VR" target="_blank" rel="noopener noreferrer" class="hover:text-kin-pale transition">
+          公式X (@MetaTheater_VR)
+        </a>
+      </div>
+    </div>
+    <p class="text-center text-[11px] text-amber-100/50 mt-5">
+      © 一般社団法人メタシアター / 24時間VR演劇充 実行委員会
+    </p>
+  </footer>
+
+  <!-- ==================== 画像拡大モーダル ==================== -->
+  <div
+    id="imageLightbox"
+    class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center"
+    role="dialog"
+    aria-modal="true"
+    aria-label="画像拡大表示"
+  >
+    <div class="relative max-w-4xl w-full max-h-[92vh] flex flex-col items-center">
+      <button
+        id="closeLightboxBtn"
+        type="button"
+        class="self-end mb-2 px-4 py-1.5 rounded-full bg-white text-sumi font-extrabold text-xs sm:text-sm shadow hover:bg-kin-pale transition"
+      >
+        ✕ 閉じる
+      </button>
+      <img
+        id="lightboxImg"
+        src=""
+        alt="拡大画像"
+        class="max-h-[82vh] max-w-full rounded-2xl border-2 border-kin-light shadow-2xl object-contain bg-black"
+      />
+    </div>
+  </div>
+
+  <!-- ==================== トーストメッセージ（alert不使用） ==================== -->
+  <div
+    id="toastBox"
+    class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-3 transition-all duration-300"
+  >
+    <div id="toastText" class="px-5 py-2.5 rounded-full bg-sumi text-kin-pale border border-kin-light text-xs sm:text-sm font-bold shadow-2xl whitespace-nowrap">
+      コピーしました
+    </div>
+  </div>
+
+  <!-- ==================== JavaScript（全機能・データ・エラー対策完備） ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ================================================================
+      // 1. 放送タイムスケジュール確定データ（全24作品）
+      // ================================================================
+      const EVENT_START_ISO = '2027-01-01T18:00:00+09:00';
+      const EVENT_END_ISO = '2027-01-02T18:00:00+09:00';
+
+      const SCHEDULE_BLOCKS = [
+        {
+          key: 'night',
+          label: '元日夜',
+          range: '18:00:00 - 02:45:31',
+          countLabel: '9作品',
+          headerClass: 'bg-indigo-900 text-white border-indigo-700',
+          badgeClass: 'bg-indigo-100 text-indigo-900 border-indigo-300',
+          barClass: 'bg-indigo-600'
+        },
+        {
+          key: 'midnight',
+          label: '深夜〜早朝',
+          range: '02:46:01 - 12:05:00',
+          countLabel: '9作品',
+          headerClass: 'bg-teal-900 text-white border-teal-700',
+          badgeClass: 'bg-teal-100 text-teal-900 border-teal-300',
+          barClass: 'bg-teal-600'
+        },
+        {
+          key: 'day',
+          label: '2日日中〜夕方',
+          range: '12:05:30 - 17:57:07',
+          countLabel: '6作品',
+          headerClass: 'bg-amber-800 text-white border-amber-600',
+          badgeClass: 'bg-amber-100 text-amber-900 border-amber-300',
+          barClass: 'bg-amber-600'
+        }
+      ];
+
+      const SCHEDULE_DATA = [
+        // --- 元日夜（9作品） ---
+        { no: '01', block: 'night', start: '18:00:00', end: '18:56:16', startIso: '2027-01-01T18:00:00+09:00', endIso: '2027-01-01T18:56:16+09:00', title: '砂の海 -小瓶の中の希望-', troupe: '劇団コネクトクルー' },
+        { no: '02', block: 'night', start: '18:56:46', end: '19:54:17', startIso: '2027-01-01T18:56:46+09:00', endIso: '2027-01-01T19:54:17+09:00', title: '喜劇の森', troupe: '劇団テアドルチェ' },
+        { no: '03', block: 'night', start: '19:54:47', end: '21:05:17', startIso: '2027-01-01T19:54:47+09:00', endIso: '2027-01-01T21:05:17+09:00', title: '花束を君に', troupe: 'VR劇団はなたば' },
+        { no: '04', block: 'night', start: '21:05:47', end: '21:53:05', startIso: '2027-01-01T21:05:47+09:00', endIso: '2027-01-01T21:53:05+09:00', title: 'VR朗読ミュージカル「星の王子さま」', troupe: 'オリバンダー' },
+        { no: '05', block: 'night', start: '21:53:35', end: '22:49:22', startIso: '2027-01-01T21:53:35+09:00', endIso: '2027-01-01T22:49:22+09:00', title: 'タヌキさんがやってきた。', troupe: 'VRのエンクラ' },
+        { no: '06', block: 'night', start: '22:49:52', end: '23:49:14', startIso: '2027-01-01T22:49:52+09:00', endIso: '2027-01-01T23:49:14+09:00', title: 'メゾン薄壁', troupe: '華麗なるメゾンズ' },
+        { no: '07', block: 'night', start: '23:49:44', end: '01:10:15', startIso: '2027-01-01T23:49:44+09:00', endIso: '2027-01-02T01:10:15+09:00', title: 'あの人＆あの人', troupe: '一般社団法人メタシアター' },
+        { no: '08', block: 'night', start: '01:10:45', end: '02:04:11', startIso: '2027-01-02T01:10:45+09:00', endIso: '2027-01-02T02:04:11+09:00', title: '終末ごはんは何食べたい？', troupe: 'SEISO NO OWARI' },
+        { no: '09', block: 'night', start: '02:04:41', end: '02:45:31', startIso: '2027-01-02T02:04:41+09:00', endIso: '2027-01-02T02:45:31+09:00', title: 'メタシアター演劇祭2026特別公演『死神〜現代語訳版〜』', troupe: 'VR劇団 纏愚連-TenGuRen-' },
+
+        // --- 深夜〜早朝（9作品） ---
+        { no: '10', block: 'midnight', start: '02:46:01', end: '03:09:44', startIso: '2027-01-02T02:46:01+09:00', endIso: '2027-01-02T03:09:44+09:00', title: 'こちら神経広報戦略課', troupe: 'A-Literary Works.' },
+        { no: '11', block: 'midnight', start: '03:10:14', end: '03:29:09', startIso: '2027-01-02T03:10:14+09:00', endIso: '2027-01-02T03:29:09+09:00', title: 'カワイイ☆アバターバトル', troupe: 'ねるクリエイト' },
+        { no: '12', block: 'midnight', start: '03:29:39', end: '04:33:01', startIso: '2027-01-02T03:29:39+09:00', endIso: '2027-01-02T04:33:01+09:00', title: '呪われ魔女と海賊一家', troupe: '呪われ魔女チーム' },
+        { no: '13', block: 'midnight', start: '04:33:31', end: '06:24:16', startIso: '2027-01-02T04:33:31+09:00', endIso: '2027-01-02T06:24:16+09:00', title: '『#VRCエピソード舞台化』（バチャマガ × VR劇団ユアクト コラボ公演）', troupe: 'VR劇団ユアクト' },
+        { no: '14', block: 'midnight', start: '06:24:46', end: '07:12:16', startIso: '2027-01-02T06:24:46+09:00', endIso: '2027-01-02T07:12:16+09:00', title: '壁、ホットコーラと', troupe: 'kabehanaya' },
+        { no: '15', block: 'midnight', start: '07:12:46', end: '08:04:33', startIso: '2027-01-02T07:12:46+09:00', endIso: '2027-01-02T08:04:33+09:00', title: '鹿 The VR MUSICAL', troupe: 'maropi工房' },
+        { no: '16', block: 'midnight', start: '08:05:03', end: '08:52:27', startIso: '2027-01-02T08:05:03+09:00', endIso: '2027-01-02T08:52:27+09:00', title: '筋肉声劇〜由緒ある古典をマッチョ化しよう〜', troupe: 'お爺ちゃんと一緒' },
+        { no: '17', block: 'midnight', start: '08:52:57', end: '10:11:31', startIso: '2027-01-02T08:52:57+09:00', endIso: '2027-01-02T10:11:31+09:00', title: 'ライト・ダンス・ドリーム', troupe: 'Cue:Re' },
+        { no: '18', block: 'midnight', start: '10:12:01', end: '12:05:00', startIso: '2027-01-02T10:12:01+09:00', endIso: '2027-01-02T12:05:00+09:00', title: 'VR演劇『キリ』', troupe: 'しぬほど♥演劇団 つらこ組' },
+
+        // --- 2日日中〜夕方（6作品） ---
+        { no: '19', block: 'day', start: '12:05:30', end: '13:13:56', startIso: '2027-01-02T12:05:30+09:00', endIso: '2027-01-02T13:13:56+09:00', title: '四畳半の銀河', troupe: '雅縁寝子座' },
+        { no: '20', block: 'day', start: '13:14:26', end: '14:12:02', startIso: '2027-01-02T13:14:26+09:00', endIso: '2027-01-02T14:12:02+09:00', title: 'VRミュージカルwish〜clair de Lune〜', troupe: 'まとまよ' },
+        { no: '21', block: 'day', start: '14:12:32', end: '14:31:37', startIso: '2027-01-02T14:12:32+09:00', endIso: '2027-01-02T14:31:37+09:00', title: '人生分岐堂', troupe: 'とらいあくと' },
+        { no: '22', block: 'day', start: '14:32:07', end: '15:51:59', startIso: '2027-01-02T14:32:07+09:00', endIso: '2027-01-02T15:51:59+09:00', title: 'Dramapiaアクターズスクール二期生卒業公演', troupe: 'タノシメッタラ' },
+        { no: '23', block: 'day', start: '15:52:29', end: '17:14:34', startIso: '2027-01-02T15:52:29+09:00', endIso: '2027-01-02T17:14:34+09:00', title: '鏡の外の晴猫学園', troupe: '晴れときどき猫団' },
+        { no: '24', block: 'day', start: '17:15:04', end: '17:57:07', startIso: '2027-01-02T17:15:04+09:00', endIso: '2027-01-02T17:57:07+09:00', title: '3：うたかたのひび', troupe: 'コメディアス' }
+      ];
+
+      // ================================================================
+      // 2. お年玉プレゼント協賛データ（全16団体・合計41名様）
+      // ================================================================
+      const GIFT_CATEGORIES = {
+        giftcard: { label: 'ギフトカード', badgeClass: 'bg-enji text-kin-pale' },
+        fashion: { label: 'アバター衣装・ファッション', badgeClass: 'bg-amber-800 text-amber-50' },
+        gimmick: { label: 'ギミック・ツール・小物', badgeClass: 'bg-slate-800 text-slate-50' },
+        coupon: { label: '体験・クーポン', badgeClass: 'bg-emerald-800 text-emerald-50' }
+      };
+
+      const SPONSORS_DATA = [
+        // --- ギフトカード（計7名様） ---
+        {
+          id: 1,
+          anchorId: 'partner-pico',
+          isMainPartner: true,
+          partnerKey: 'pico',
+          partnerOrder: 1,
+          logoSrc: './pico_logo.png',
+          logoAlt: 'PICO Technology Japan株式会社 ロゴ',
+          category: 'giftcard',
+          name: 'PICO Technology Japan株式会社',
+          totalWinners: '4名様',
+          items: [
+            { title: 'Amazonギフトカード 15,000円分', winners: '4名様' }
+          ],
+          note: '※メインパートナー様ご提供（総額60,000円分）'
+        },
+        {
+          id: 2,
+          isMainPartner: false,
+          category: 'giftcard',
+          name: '株式会社V',
+          totalWinners: '3名様',
+          items: [
+            { title: '1万円を当選者様にプレゼント', winners: '3名様' }
+          ],
+          note: '※要VThanks登録・設定'
+        },
+
+        // --- アバター衣装・ファッション（計17名様） ---
+        {
+          id: 3,
+          anchorId: 'partner-nunupc',
+          isMainPartner: true,
+          partnerKey: 'nunupc',
+          partnerOrder: 2,
+          logoSrc: './nunupc_logo.png',
+          logoAlt: 'NUNUPC ロゴ',
+          category: 'fashion',
+          name: 'NUNUPC',
+          totalWinners: '各1名様・計2名',
+          items: [
+            { title: 'エプロン3D衣装（しなの対応）', winners: '1名様' },
+            { title: 'ギミック付きトートバッグ 3Dモデル', winners: '1名様' }
+          ],
+          note: '※メインパートナー様ご提供'
+        },
+        {
+          id: 4,
+          isMainPartner: false,
+          category: 'fashion',
+          name: '大丸松坂屋 アバター販売公式',
+          totalWinners: '各1名様・計3名',
+          items: [
+            { title: '3D衣装フルセット 3種（玲來 / 零韻 / 鳳蝶）', winners: '各1名様' }
+          ],
+          note: ''
+        },
+        {
+          id: 5,
+          isMainPartner: false,
+          category: 'fashion',
+          name: 'and ST',
+          totalWinners: '1名様',
+          items: [
+            { title: '2026 AW “Mellow Loop”（12アバター対応）', winners: '1名様' }
+          ],
+          note: ''
+        },
+        {
+          id: 6,
+          isMainPartner: false,
+          category: 'fashion',
+          name: 'NEO',
+          totalWinners: '各1名様・計4名',
+          items: [
+            { title: '専用衣装 4種（アスカロン / デュランダル / アロンダイト / ガラティン）', winners: '各1名様' }
+          ],
+          note: ''
+        },
+        {
+          id: 7,
+          isMainPartner: false,
+          category: 'fashion',
+          name: 'おはなやさん',
+          totalWinners: '各1名様・計3名',
+          items: [
+            { title: 'バリスタワンピース / バリスタスーツ', winners: '各1名様' },
+            { title: '星屑セレナーデ', winners: '1名様' }
+          ],
+          note: ''
+        },
+        {
+          id: 8,
+          isMainPartner: false,
+          category: 'fashion',
+          name: 'えいちの雑貨店',
+          totalWinners: '1名様',
+          items: [
+            { title: '「星降るステージコーデ」', winners: '1名様' }
+          ],
+          note: ''
+        },
+        {
+          id: 9,
+          isMainPartner: false,
+          category: 'fashion',
+          name: 'バーチャルパーティー',
+          totalWinners: '3名様',
+          items: [
+            { title: 'ご希望のシノビガミ衣装', winners: '3名様' }
+          ],
+          note: ''
+        },
+
+        // --- ギミック・ツール・小物（計10名様） ---
+        {
+          id: 10,
+          isMainPartner: false,
+          category: 'gimmick',
+          name: 'youyou Production',
+          totalWinners: '3名様',
+          items: [
+            { title: 'VRC住民票', winners: '3名様' }
+          ],
+          note: ''
+        },
+        {
+          id: 11,
+          isMainPartner: false,
+          category: 'gimmick',
+          name: 'だまこや',
+          totalWinners: '各1名様・計3名',
+          items: [
+            { title: 'グリッチオーバーレイ', winners: '1名様' },
+            { title: 'リフレクトレンズ', winners: '1名様' },
+            { title: 'ビットシステム', winners: '1名様' }
+          ],
+          note: ''
+        },
+        {
+          id: 12,
+          isMainPartner: false,
+          category: 'gimmick',
+          name: '灰色工房',
+          totalWinners: '計3名様',
+          items: [
+            { title: 'CameraMasterOSC', winners: '1名様' },
+            { title: 'デジタルフォトフレーム', winners: '2名様' }
+          ],
+          note: ''
+        },
+        {
+          id: 13,
+          isMainPartner: false,
+          category: 'gimmick',
+          name: 'ふじ工房',
+          totalWinners: '1名様',
+          items: [
+            { title: '喫茶の時間 5点セット', winners: '1名様' }
+          ],
+          note: ''
+        },
+
+        // --- 体験・クーポン（計7名様） ---
+        {
+          id: 14,
+          isMainPartner: false,
+          category: 'coupon',
+          name: '喫茶「はたご」',
+          totalWinners: '3名様',
+          items: [
+            { title: 'アバターにがおえ屋さん体験', winners: '3名様' }
+          ],
+          note: ''
+        },
+        {
+          id: 15,
+          isMainPartner: false,
+          category: 'coupon',
+          name: 'ROOX',
+          totalWinners: '各1名様・計3名',
+          items: [
+            { title: '周辺機器クーポン 3種（ケーブルランニングワイヤ / ゆるとらPitari / ぶいすいーと）', winners: '各1名様' }
+          ],
+          note: ''
+        },
+        {
+          id: 16,
+          isMainPartner: false,
+          category: 'coupon',
+          name: 'TOKYO AVATAR GATE',
+          totalWinners: '1名様',
+          items: [
+            { title: '¥3,000オフクーポン', winners: '1名様' }
+          ],
+          note: ''
+        }
+      ];
+
+      // 状態変数（単一宣言）
+      let activeSchedTab = 'all';
+      let activeGiftCat = 'all';
+      let toastTimer = null;
+
+      // ================================================================
+      // 3. ユーティリティ関数
+      // ================================================================
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(message) {
+        const box = document.getElementById('toastBox');
+        const text = document.getElementById('toastText');
+        if (!box || !text) return;
+
+        text.textContent = message;
+        box.classList.remove('opacity-0', 'translate-y-3');
+        box.classList.add('opacity-100', 'translate-y-0');
+
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          box.classList.remove('opacity-100', 'translate-y-0');
+          box.classList.add('opacity-0', 'translate-y-3');
+        }, 2400);
+      }
+
+      function copyTextToClipboard(text) {
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.left = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(textarea);
+          if (ok) {
+            showToast('「' + text + '」をコピーしました！');
+          } else {
+            showToast('コピーに失敗しました');
+          }
+        } catch (err) {
+          showToast('コピーに失敗しました');
+        }
+      }
+
+      function getDurationMinutes(startIso, endIso) {
+        const diffMs = new Date(endIso).getTime() - new Date(startIso).getTime();
+        return Math.max(1, Math.round(diffMs / 60000));
+      }
+
+      function getPartnerFallbackSvg(partnerKey) {
+        if (partnerKey === 'pico') {
+          return (
+            '<svg class="w-full h-auto max-h-10 text-black" viewBox="0 0 260 64" fill="none" aria-label="PICO">' +
+              '<circle cx="34" cy="32" r="24" stroke="#000000" stroke-width="6" />' +
+              '<path d="M13 24 C28 16, 40 24, 48 52" stroke="#000000" stroke-width="5.5" stroke-linecap="round" />' +
+              '<circle cx="24" cy="34" r="3.8" fill="#000000" />' +
+              '<text x="74" y="46" fill="#000000" font-family="\'Inter\',\'Noto Sans JP\',sans-serif" font-weight="800" font-size="42" letter-spacing="4">PICO</text>' +
+            '</svg>'
+          );
+        }
+        return (
+          '<svg class="w-full h-auto max-h-10 text-black" viewBox="0 0 280 56" fill="currentColor" aria-label="NUNUPC">' +
+            '<text x="140" y="40" text-anchor="middle" font-family="\'Inter\',\'Noto Sans JP\',sans-serif" font-weight="800" font-size="38" letter-spacing="4">NUNUPC</text>' +
+          '</svg>'
+        );
+      }
+
+      // ================================================================
+      // 4. 金箔和紙背景（実画像優先・未配置時は高精細金砂子Canvas生成）
+      // ================================================================
+      function applyGeneratedGoldTexture() {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = 480;
+          canvas.height = 480;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
+
+          const grad = ctx.createLinearGradient(0, 0, 480, 480);
+          grad.addColorStop(0, '#f7dd80');
+          grad.addColorStop(0.45, '#e2b243');
+          grad.addColorStop(1, '#c48921');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, 480, 480);
+
+          // 金砂子・和紙の微細テクスチャ描画
+          for (let i = 0; i < 4200; i++) {
+            const x = Math.random() * 480;
+            const y = Math.random() * 480;
+            const r = Math.random() * 1.9 + 0.4;
+            const alpha = Math.random() * 0.24;
+            ctx.fillStyle = i % 2 === 0
+              ? 'rgba(255, 250, 215, ' + alpha.toFixed(3) + ')'
+              : 'rgba(145, 92, 12, ' + (alpha * 0.85).toFixed(3) + ')';
+            ctx.beginPath();
+            ctx.arc(x, y, r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+          document.documentElement.style.setProperty('--gold-bg-url', 'url("' + dataUrl + '")');
+          document.body.classList.add('has-gold-bg');
+        } catch (err) {
+          // CSSグラデーションフォールバックをそのまま維持
+        }
+      }
+
+      function loadBackgroundImageList(urls, index) {
+        if (index >= urls.length) {
+          applyGeneratedGoldTexture();
+          return;
+        }
+        const img = new Image();
+        img.onload = function () {
+          document.documentElement.style.setProperty('--gold-bg-url', 'url("' + urls[index] + '")');
+          document.body.classList.add('has-gold-bg');
+        };
+        img.onerror = function () {
+          loadBackgroundImageList(urls, index + 1);
+        };
+        img.src = urls[index];
+      }
+
+      // ================================================================
+      // 5. 公式ロゴ（logo.jpg）外周黒背景の自動透過描画
+      // ================================================================
+      function renderTransparentLogoFromSource(src, onErrorCallback) {
+        const canvas = document.getElementById('officialLogoCanvas');
+        const fallback = document.getElementById('officialLogoFallback');
+        if (!canvas || !fallback) return;
+
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = function () {
+          try {
+            const maxDim = 760;
+            const scale = Math.min(1, maxDim / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+            const w = Math.max(1, Math.round(img.naturalWidth * scale));
+            const h = Math.max(1, Math.round(img.naturalHeight * scale));
+
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d', { willReadFrequently: true });
+            if (!ctx) return;
+
+            ctx.clearRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+
+            // 外周四隅から連続する黒背景領域をフラッドフィルで透過
+            try {
+              const imageData = ctx.getImageData(0, 0, w, h);
+              const data = imageData.data;
+              const visited = new Uint8Array(w * h);
+              const queue = new Int32Array(w * h);
+              let head = 0;
+              let tail = 0;
+
+              function isDarkBgPixel(pixelIdx) {
+                const o = pixelIdx * 4;
+                const r = data[o];
+                const g = data[o + 1];
+                const b = data[o + 2];
+                return r < 26 && g < 22 && b < 22;
+              }
+
+              function enqueueIfDark(x, y) {
+                if (x < 0 || x >= w || y < 0 || y >= h) return;
+                const idx = y * w + x;
+                if (visited[idx]) return;
+                if (isDarkBgPixel(idx)) {
+                  visited[idx] = 1;
+                  queue[tail++] = idx;
+                }
+              }
+
+              // 画像の外周4辺からシード投入
+              for (let x = 0; x < w; x++) {
+                enqueueIfDark(x, 0);
+                enqueueIfDark(x, h - 1);
+              }
+              for (let y = 0; y < h; y++) {
+                enqueueIfDark(0, y);
+                enqueueIfDark(w - 1, y);
+              }
+
+              while (head < tail) {
+                const idx = queue[head++];
+                const x = idx % w;
+                const y = (idx - x) / w;
+                data[idx * 4 + 3] = 0;
+
+                if (x > 0) enqueueIfDark(x - 1, y);
+                if (x < w - 1) enqueueIfDark(x + 1, y);
+                if (y > 0) enqueueIfDark(x, y - 1);
+                if (y < h - 1) enqueueIfDark(x, y + 1);
+              }
+
+              // 輪郭1pxの黒フリンジを馴染ませるフェザリング処理
+              for (let y = 1; y < h - 1; y++) {
+                for (let x = 1; x < w - 1; x++) {
+                  const idx = y * w + x;
+                  if (visited[idx]) continue;
+                  const touchesTransparent =
+                    visited[idx - 1] || visited[idx + 1] || visited[idx - w] || visited[idx + w];
+                  if (touchesTransparent) {
+                    const o = idx * 4;
+                    const lum = data[o] * 0.299 + data[o + 1] * 0.587 + data[o + 2] * 0.114;
+                    if (lum < 48) {
+                      data[o + 3] = Math.round((lum / 48) * 190);
+                    }
+                  }
+                }
+              }
+
+              ctx.putImageData(imageData, 0, 0);
+            } catch (corsErr) {
+              // ローカルfile://等でgetImageDataが制限される場合は元画像をそのまま描画
+            }
+
+            canvas.classList.remove('hidden');
+            fallback.classList.add('hidden');
+          } catch (err) {
+            if (typeof onErrorCallback === 'function') onErrorCallback();
+          }
+        };
+        img.onerror = function () {
+          if (typeof onErrorCallback === 'function') onErrorCallback();
+        };
+        img.src = src;
+      }
+
+      function initOfficialLogo() {
+        renderTransparentLogoFromSource('./logo.jpg', function () {
+          renderTransparentLogoFromSource('./24VR_1_2.jpg', function () {
+            renderTransparentLogoFromSource('./24VR_1.jpg');
+          });
+        });
+      }
+
+      // ================================================================
+      // 6. ヘッダーPV動画ループ再生（完全ミュート・本番仕様）
+      // ================================================================
+      function initHeaderPvVideo() {
+        const video = document.getElementById('headerPvVideo');
+        const fallback = document.getElementById('pvFallback');
+        const controls = document.getElementById('pvControls');
+        const toggleBtn = document.getElementById('pvToggleBtn');
+
+        if (!video || !fallback || !controls || !toggleBtn) return;
+
+        function enforceMute() {
+          video.muted = true;
+          video.defaultMuted = true;
+          video.volume = 0;
+        }
+
+        function showVideoPlayer() {
+          fallback.classList.add('hidden');
+          video.classList.remove('hidden');
+          controls.classList.remove('hidden');
+          enforceMute();
+          const playPromise = video.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(function () {
+              // 自動再生が制限された環境では再生ボタン表示に切り替え
+              toggleBtn.textContent = '▶ 再生';
+            });
+          }
+        }
+
+        function loadVideoSource(srcList, idx) {
+          if (idx >= srcList.length) {
+            video.classList.add('hidden');
+            controls.classList.add('hidden');
+            fallback.classList.remove('hidden');
+            return;
+          }
+          enforceMute();
+          video.onerror = function () {
+            loadVideoSource(srcList, idx + 1);
+          };
+          video.onloadeddata = function () {
+            video.onerror = null;
+            showVideoPlayer();
+          };
+          video.src = srcList[idx];
+          video.load();
+        }
+
+        // 常時ミュート維持
+        video.addEventListener('volumechange', function () {
+          if (!video.muted || video.volume !== 0) {
+            enforceMute();
+          }
+        });
+
+        // 念のため終了時のループ保険
+        video.addEventListener('ended', function () {
+          enforceMute();
+          video.currentTime = 0;
+          video.play().catch(function () {});
+        });
+
+        // 一時停止 / 再生トグル
+        toggleBtn.addEventListener('click', function () {
+          enforceMute();
+          if (video.paused) {
+            video.play().then(function () {
+              toggleBtn.textContent = '⏸ 一時停止';
+            }).catch(function () {});
+          } else {
+            video.pause();
+            toggleBtn.textContent = '▶ 再生';
+          }
+        });
+
+        // 本番ファイル名（pv.mp4）を優先し、元ファイル名（pico24.mp4）にも自動対応
+        loadVideoSource(['./pv.mp4', './pico24.mp4'], 0);
+      }
+
+      // ================================================================
+      // 7. ライブステータス（放送前カウントダウン／放送中NOW ON AIR自動判定）
+      // ================================================================
+      function findCurrentAndNextShow(nowMs) {
+        let current = null;
+        let next = null;
+
+        for (let i = 0; i < SCHEDULE_DATA.length; i++) {
+          const item = SCHEDULE_DATA[i];
+          const s = new Date(item.startIso).getTime();
+          const e = new Date(item.endIso).getTime();
+
+          if (nowMs >= s && nowMs <= e) {
+            current = item;
+            next = SCHEDULE_DATA[i + 1] || null;
+            break;
+          }
+          if (nowMs < s && !next) {
+            next = item;
+          }
+        }
+        return { current: current, next: next };
+      }
+
+      function updateLiveStatus() {
+        const box = document.getElementById('liveStatusBox');
+        if (!box) return;
+
+        const nowMs = Date.now();
+        const startMs = new Date(EVENT_START_ISO).getTime();
+        const endMs = new Date(EVENT_END_ISO).getTime();
+
+        if (nowMs < startMs) {
+          // 放送開始前カウントダウン
+          const diffSec = Math.max(0, Math.floor((startMs - nowMs) / 1000));
+          const days = Math.floor(diffSec / 86400);
+          const hours = Math.floor((diffSec % 86400) / 3600);
+          const mins = Math.floor((diffSec % 3600) / 60);
+          const secs = diffSec % 60;
+
+          const pad = function (n) {
+            return String(n).padStart(2, '0');
+          };
+
+          box.innerHTML =
+            '<div class="text-xs font-extrabold text-enji tracking-widest mb-2">🎍 放送開始まであと</div>' +
+            '<div class="grid grid-cols-4 gap-2 sm:gap-3 max-w-md mx-auto">' +
+              '<div class="rounded-xl bg-white border border-kin/60 py-2 px-1 shadow-sm">' +
+                '<div class="font-mono font-extrabold text-xl sm:text-3xl text-enji">' + days + '</div>' +
+                '<div class="text-[10px] sm:text-xs font-bold text-sumi-soft">日</div>' +
+              '</div>' +
+              '<div class="rounded-xl bg-white border border-kin/60 py-2 px-1 shadow-sm">' +
+                '<div class="font-mono font-extrabold text-xl sm:text-3xl text-enji">' + pad(hours) + '</div>' +
+                '<div class="text-[10px] sm:text-xs font-bold text-sumi-soft">時間</div>' +
+              '</div>' +
+              '<div class="rounded-xl bg-white border border-kin/60 py-2 px-1 shadow-sm">' +
+                '<div class="font-mono font-extrabold text-xl sm:text-3xl text-enji">' + pad(mins) + '</div>' +
+                '<div class="text-[10px] sm:text-xs font-bold text-sumi-soft">分</div>' +
+              '</div>' +
+              '<div class="rounded-xl bg-white border border-kin/60 py-2 px-1 shadow-sm">' +
+                '<div class="font-mono font-extrabold text-xl sm:text-3xl text-enji">' + pad(secs) + '</div>' +
+                '<div class="text-[10px] sm:text-xs font-bold text-sumi-soft">秒</div>' +
+              '</div>' +
+            '</div>';
+          return;
+        }
+
+        if (nowMs >= startMs && nowMs <= endMs) {
+          // 放送中（NOW ON AIR ＋ 進捗バー ＋ NEXT）
+          const state = findCurrentAndNextShow(nowMs);
+          if (state.current) {
+            const cur = state.current;
+            const curStart = new Date(cur.startIso).getTime();
+            const curEnd = new Date(cur.endIso).getTime();
+            const pct = Math.min(100, Math.max(0, Math.round(((nowMs - curStart) / Math.max(1, curEnd - curStart)) * 100)));
+
+            box.innerHTML =
+              '<div class="flex flex-wrap items-center justify-center gap-2 mb-2">' +
+                '<span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-red-600 text-white text-xs font-black tracking-wider">' +
+                  '<span class="w-2 h-2 rounded-full bg-white live-dot"></span>NOW ON AIR' +
+                '</span>' +
+                '<span class="font-mono text-xs font-bold text-sumi-soft">' + escapeHtml(cur.start) + ' - ' + escapeHtml(cur.end) + '</span>' +
+              '</div>' +
+              '<div class="font-serif font-extrabold text-base sm:text-xl text-sumi">' + escapeHtml(cur.title) + '</div>' +
+              '<div class="text-xs sm:text-sm font-bold text-enji mt-0.5">' + escapeHtml(cur.troupe) + '</div>' +
+              '<div class="w-full max-w-md mx-auto h-2 rounded-full bg-kin/25 overflow-hidden mt-3">' +
+                '<div class="h-full bg-gradient-to-r from-enji to-kin transition-all duration-500" style="width:' + pct + '%"></div>' +
+              '</div>' +
+              (state.next
+                ? '<div class="text-[11px] sm:text-xs text-sumi-soft mt-2.5">NEXT（' + escapeHtml(state.next.start) + '〜）：<strong class="text-sumi">' + escapeHtml(state.next.title) + '</strong></div>'
+                : '<div class="text-[11px] sm:text-xs text-enji font-bold mt-2.5">フィナーレ上演中！最後までお楽しみください</div>');
+          } else {
+            box.innerHTML =
+              '<div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-red-600 text-white text-xs font-black tracking-wider mb-1.5">' +
+                '<span class="w-2 h-2 rounded-full bg-white live-dot"></span>ON AIR（転換・CM枠）' +
+              '</div>' +
+              (state.next
+                ? '<div class="text-xs sm:text-sm text-sumi font-bold">まもなく開演（' + escapeHtml(state.next.start) + '〜）：' + escapeHtml(state.next.title) + '</div>'
+                : '<div class="text-xs sm:text-sm text-sumi font-bold">24時間VR演劇充 生配信中！</div>');
+          }
+          return;
+        }
+
+        // 放送終了後
+        box.innerHTML =
+          '<div class="font-serif font-extrabold text-base sm:text-lg text-enji mb-1">🎍 24時間ノンストップ生配信 完走ありがとうございました！</div>' +
+          '<p class="text-xs sm:text-sm text-sumi-soft">お年玉プレゼント企画の当選発表や最新情報は公式X（@MetaTheater_VR）をご確認ください。</p>';
+      }
+
+      // ================================================================
+      // 8. タイムスケジュール描画（検索なし・全24作品見やすい一覧リスト）
+      // ================================================================
+      function renderSchedule() {
+        const container = document.getElementById('scheduleListContainer');
+        if (!container) return;
+
+        const nowMs = Date.now();
+        const blocksToShow = activeSchedTab === 'all'
+          ? SCHEDULE_BLOCKS
+          : SCHEDULE_BLOCKS.filter(function (b) { return b.key === activeSchedTab; });
+
+        let html = '';
+
+        blocksToShow.forEach(function (block) {
+          const items = SCHEDULE_DATA.filter(function (item) { return item.block === block.key; });
+
+          html +=
+            '<div class="rounded-2xl border-2 border-kin/60 overflow-hidden bg-white shadow-sm">' +
+              // ブロック見出しバー
+              '<div class="' + block.headerClass + ' px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2">' +
+                '<div class="flex flex-wrap items-center gap-2 sm:gap-3">' +
+                  '<span class="font-serif font-extrabold text-sm sm:text-base">' + escapeHtml(block.label) + '</span>' +
+                  '<span class="font-mono text-xs opacity-90">' + escapeHtml(block.range) + '</span>' +
+                '</div>' +
+                '<span class="px-2.5 py-0.5 rounded-full bg-white/15 border border-white/30 text-xs font-bold">' +
+                  escapeHtml(block.countLabel) +
+                '</span>' +
+              '</div>' +
+              '<div class="divide-y divide-amber-100">';
+
+          items.forEach(function (item) {
+            const s = new Date(item.startIso).getTime();
+            const e = new Date(item.endIso).getTime();
+            const isLive = nowMs >= s && nowMs <= e;
+            const durationMin = getDurationMinutes(item.startIso, item.endIso);
+            const shareText = encodeURIComponent(
+              '【' + item.start.slice(0, 5) + '〜】『' + item.title + '』（' + item.troupe + '）を観ます！\n#24時間VR演劇充'
+            );
+            const shareUrl = 'https://x.com/intent/tweet?text=' + shareText;
+
+            html +=
+              '<div class="px-3.5 sm:px-5 py-3.5 sm:py-4 flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-4 transition ' +
+                (isLive ? 'bg-red-50/90 ring-2 ring-inset ring-red-500' : 'hover:bg-washi-warm/70') + '">' +
+                // 番号＆時刻列
+                '<div class="flex items-center gap-3 sm:w-44 flex-shrink-0">' +
+                  '<span class="w-8 h-8 rounded-full border font-mono font-extrabold text-xs flex items-center justify-center flex-shrink-0 ' +
+                    (isLive ? 'bg-red-600 text-white border-red-600' : block.badgeClass) + '">' +
+                    escapeHtml(item.no) +
+                  '</span>' +
+                  '<div class="leading-tight">' +
+                    '<div class="font-mono font-extrabold text-sm text-sumi">' + escapeHtml(item.start) + '</div>' +
+                    '<div class="font-mono text-[11px] text-sumi-soft">〜 ' + escapeHtml(item.end) + '</div>' +
+                  '</div>' +
+                '</div>' +
+
+                // 作品名＆劇団名
+                '<div class="flex-1 min-w-0">' +
+                  '<div class="flex flex-wrap items-center gap-2">' +
+                    (isLive
+                      ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-black"><span class="w-1.5 h-1.5 rounded-full bg-white live-dot"></span>ON AIR</span>'
+                      : '') +
+                    '<h3 class="font-bold text-sm sm:text-base text-sumi leading-snug break-words">' +
+                      escapeHtml(item.title) +
+                    '</h3>' +
+                  '</div>' +
+                  '<div class="flex flex-wrap items-center gap-2 mt-1">' +
+                    '<span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-sumi-soft">' +
+                      '<span class="w-1 h-3.5 rounded-full ' + block.barClass + '"></span>' +
+                      escapeHtml(item.troupe) +
+                    '</span>' +
+                    '<span class="text-[11px] px-2 py-0.5 rounded bg-washi-warm border border-kin/40 text-sumi-soft font-mono">約' + durationMin + '分</span>' +
+                  '</div>' +
+                '</div>' +
+
+                // 視聴宣言ボタン
+                '<div class="flex items-center justify-end sm:justify-end flex-shrink-0 pt-1 sm:pt-0">' +
+                  '<a href="' + shareUrl + '" target="_blank" rel="noopener noreferrer" ' +
+                    'class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-washi border border-kin/70 hover:bg-enji hover:text-white hover:border-enji text-sumi text-xs font-bold transition">' +
+                    '<span>𝕏</span><span>視聴宣言</span>' +
+                  '</a>' +
+                '</div>' +
+              '</div>';
+          });
+
+          html += '</div></div>';
+        });
+
+        container.innerHTML = html;
+      }
+
+      // ================================================================
+      // 9. お年玉プレゼント協賛カード描画（メインパートナー独立段・PICO上→NUNUPC下）
+      // ================================================================
+      function renderSponsors() {
+        const grid = document.getElementById('sponsorsGrid');
+        if (!grid) return;
+
+        const filtered = activeGiftCat === 'all'
+          ? SPONSORS_DATA.slice()
+          : SPONSORS_DATA.filter(function (s) { return s.category === activeGiftCat; });
+
+        // メインパートナー優先（PICO=1 → NUNUPC=2）、それ以外はID順
+        filtered.sort(function (a, b) {
+          if (a.isMainPartner && !b.isMainPartner) return -1;
+          if (!a.isMainPartner && b.isMainPartner) return 1;
+          if (a.isMainPartner && b.isMainPartner) return (a.partnerOrder || 99) - (b.partnerOrder || 99);
+          return a.id - b.id;
+        });
+
+        let html = '';
+
+        filtered.forEach(function (sp) {
+          const catMeta = GIFT_CATEGORIES[sp.category] || { label: '', badgeClass: 'bg-sumi text-white' };
+
+          let itemsHtml = '<ul class="space-y-2">';
+          sp.items.forEach(function (it) {
+            itemsHtml +=
+              '<li class="flex items-start justify-between gap-2 text-xs sm:text-sm bg-white/90 rounded-xl px-3 py-2 border border-kin/35">' +
+                '<span class="font-bold text-sumi leading-snug">' + escapeHtml(it.title) + '</span>' +
+                '<span class="px-2 py-0.5 rounded-md bg-enji/10 text-enji font-extrabold text-[11px] whitespace-nowrap flex-shrink-0">' +
+                  escapeHtml(it.winners) +
+                '</span>' +
+              '</li>';
+          });
+          itemsHtml += '</ul>';
+
+          if (sp.isMainPartner) {
+            // メインパートナー専用：並列させない全幅独立カード＋公式ロゴプレート
+            html +=
+              '<article id="' + escapeHtml(sp.anchorId || '') + '" class="col-span-full rounded-2xl bg-gradient-to-br from-washi via-washi-warm to-amber-50 border-2 border-enji ring-4 ring-kin/35 shadow-xl overflow-hidden scroll-mt-6">' +
+                '<div class="bg-gradient-to-r from-enji-dark via-enji to-enji-dark px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-washi">' +
+                  '<div class="flex items-center gap-2">' +
+                    '<span class="px-2.5 py-0.5 rounded-full bg-kin-pale text-sumi text-[11px] font-black tracking-wider">👑 メインパートナー</span>' +
+                    '<span class="text-xs font-bold text-amber-100">' + escapeHtml(catMeta.label) + '</span>' +
+                  '</div>' +
+                  '<span class="px-3 py-0.5 rounded-full bg-white text-enji text-xs font-black shadow-sm">' +
+                    escapeHtml(sp.totalWinners) +
+                  '</span>' +
+                '</div>' +
+                '<div class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-5 items-center">' +
+                  // 左側：ロゴプレート＋社名
+                  '<div class="md:col-span-5 flex flex-col items-center md:items-start text-center md:text-left gap-3">' +
+                    '<div class="w-48 h-20 rounded-xl bg-white border-2 border-kin px-4 py-2.5 flex items-center justify-center shadow-md overflow-hidden">' +
+                      '<img data-partner-logo="' + sp.partnerKey + '" src="' + escapeHtml(sp.logoSrc) + '" alt="' + escapeHtml(sp.logoAlt) + '" ' +
+                        'onload="this.classList.remove(\'hidden\'); this.nextElementSibling.classList.add(\'hidden\');" ' +
+                        'onerror="this.onerror=null; this.classList.add(\'hidden\'); this.nextElementSibling.classList.remove(\'hidden\');" ' +
+                        'class="hidden max-h-12 max-w-full object-contain" />' +
+                      getPartnerFallbackSvg(sp.partnerKey) +
+                    '</div>' +
+                    '<div>' +
+                      '<h3 class="font-serif font-extrabold text-lg sm:text-xl text-sumi leading-snug">' +
+                        escapeHtml(sp.name) +
+                      '</h3>' +
+                      (sp.note ? '<p class="text-xs font-bold text-enji mt-1">' + escapeHtml(sp.note) + '</p>' : '') +
+                    '</div>' +
+                  '</div>' +
+                  // 右側：提供賞品リスト
+                  '<div class="md:col-span-7">' +
+                    itemsHtml +
+                  '</div>' +
+                '</div>' +
+              '</article>';
+          } else {
+            // 一般協賛団体カード（各社丸ロゴアイコンなし・テキスト主体で見やすく整理）
+            html +=
+              '<article class="rounded-2xl bg-washi-warm/80 border-2 border-kin/60 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">' +
+                '<div class="px-4 py-2.5 bg-white/90 border-b border-kin/40 flex items-center justify-between gap-2">' +
+                  '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ' + catMeta.badgeClass + '">' +
+                    escapeHtml(catMeta.label) +
+                  '</span>' +
+                  '<span class="px-2.5 py-0.5 rounded-full bg-enji text-white text-xs font-extrabold">' +
+                    escapeHtml(sp.totalWinners) +
+                  '</span>' +
+                '</div>' +
+                '<div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">' +
+                  '<div>' +
+                    '<h3 class="font-serif font-extrabold text-base sm:text-lg text-sumi mb-3 leading-snug">' +
+                      escapeHtml(sp.name) +
+                    '</h3>' +
+                    itemsHtml +
+                  '</div>' +
+                  (sp.note
+                    ? '<p class="text-[11px] font-bold text-enji pt-1">' + escapeHtml(sp.note) + '</p>'
+                    : '') +
+                '</div>' +
+              '</article>';
+          }
+        });
+
+        grid.innerHTML = html;
+
+        // 描画直後にキャッシュ済みロゴがあれば即時表示切り替え
+        grid.querySelectorAll('img[data-partner-logo]').forEach(function (imgEl) {
+          if (imgEl.complete && imgEl.naturalWidth > 0) {
+            imgEl.classList.remove('hidden');
+            if (imgEl.nextElementSibling) imgEl.nextElementSibling.classList.add('hidden');
+          }
+        });
+      }
+
+      // ================================================================
+      // 10. 画像拡大モーダル＆任意まとめ画像の自動表示
+      // ================================================================
+      function openLightbox(src, alt) {
+        const modal = document.getElementById('imageLightbox');
+        const img = document.getElementById('lightboxImg');
+        if (!modal || !img) return;
+        img.src = src;
+        img.alt = alt || '拡大画像';
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        const modal = document.getElementById('imageLightbox');
+        const img = document.getElementById('lightboxImg');
+        if (!modal || !img) return;
+        modal.classList.add('hidden');
+        img.src = '';
+        document.body.style.overflow = '';
+      }
+
+      function setupOptionalSummaryImage(wrapId, imgId, btnId, fallbackSrc) {
+        const wrap = document.getElementById(wrapId);
+        const img = document.getElementById(imgId);
+        const btn = document.getElementById(btnId);
+        if (!wrap || !img || !btn) return;
+
+        let triedFallback = false;
+
+        img.onload = function () {
+          wrap.classList.remove('hidden');
+        };
+        img.onerror = function () {
+          if (!triedFallback && fallbackSrc) {
+            triedFallback = true;
+            img.src = fallbackSrc;
+          } else {
+            wrap.classList.add('hidden');
+          }
+        };
+
+        // 既に読み込み完了している場合の判定
+        if (img.complete && img.naturalWidth > 0) {
+          wrap.classList.remove('hidden');
+        }
+
+        btn.addEventListener('click', function () {
+          if (img.src) openLightbox(img.src, img.alt);
+        });
+      }
+
+      // ================================================================
+      // 11. 初期化・イベントバインド
+      // ================================================================
+      function initApp() {
+        // 背景＆ロゴ初期化（英数字ファイル名優先＋元ファイル名フォールバック対応）
+        loadBackgroundImageList(['./bg_gold.jpg', './AdobeStock_1777639528.jpeg'], 0);
+        initOfficialLogo();
+
+        // ヘッダーPV動画初期化
+        initHeaderPvVideo();
+
+        // コンテンツ初回描画
+        updateLiveStatus();
+        renderSchedule();
+        renderSponsors();
+
+        // キャッシュ済みのパートナーロゴが表示されるよう保険チェック
+        document.querySelectorAll('img[data-partner-logo]').forEach(function (imgEl) {
+          if (imgEl.complete && imgEl.naturalWidth > 0) {
+            imgEl.classList.remove('hidden');
+            if (imgEl.nextElementSibling) imgEl.nextElementSibling.classList.add('hidden');
+          }
+        });
+
+        // 1秒ごとにカウントダウン＆ON AIR状態更新
+        setInterval(updateLiveStatus, 1000);
+        // 30秒ごとにスケジュール一覧のON AIRハイライト更新
+        setInterval(renderSchedule, 30000);
+
+        // 一覧画像モーダル設定
+        setupOptionalSummaryImage('scheduleSummaryImageWrap', 'scheduleSummaryImage', 'scheduleSummaryImageBtn', './HaHIfFzbUAALROC.png');
+        setupOptionalSummaryImage('giftSummaryImageWrap', 'giftSummaryImage', 'giftSummaryImageBtn', './Gemini_Generated_Image_f7edad33c0c5c3a0.jpeg');
+
+        const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+        const imageLightbox = document.getElementById('imageLightbox');
+        if (closeLightboxBtn) {
+          closeLightboxBtn.addEventListener('click', closeLightbox);
+        }
+        if (imageLightbox) {
+          imageLightbox.addEventListener('click', function (ev) {
+            if (ev.target === imageLightbox) closeLightbox();
+          });
+        }
+        document.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Escape') closeLightbox();
+        });
+
+        // ハッシュタグコピー
+        const copyHashtagBtn = document.getElementById('copyHashtagBtn');
+        if (copyHashtagBtn) {
+          copyHashtagBtn.addEventListener('click', function () {
+            copyTextToClipboard('#24時間VR演劇充');
+          });
+        }
+
+        // タイムスケジュール時間帯タブ切替
+        document.querySelectorAll('.sched-tab-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeSchedTab = btn.getAttribute('data-sched-tab') || 'all';
+            document.querySelectorAll('.sched-tab-btn').forEach(function (b) {
+              const isSelected = b === btn;
+              b.classList.toggle('bg-enji', isSelected);
+              b.classList.toggle('text-white', isSelected);
+              b.classList.toggle('border-enji', isSelected);
+              b.classList.toggle('shadow', isSelected);
+              b.classList.toggle('bg-white', !isSelected);
+            });
+            renderSchedule();
+          });
+        });
+
+        // お年玉プレゼントカテゴリタブ切替
+        document.querySelectorAll('.gift-cat-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeGiftCat = btn.getAttribute('data-gift-cat') || 'all';
+            document.querySelectorAll('.gift-cat-btn').forEach(function (b) {
+              const isSelected = b === btn;
+              b.classList.toggle('bg-enji', isSelected);
+              b.classList.toggle('text-white', isSelected);
+              b.classList.toggle('border-enji', isSelected);
+              b.classList.toggle('shadow', isSelected);
+              b.classList.toggle('bg-white', !isSelected);
+            });
+            renderSponsors();
+          });
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
