@@ -2340,8 +2340,12 @@
             const isLive = nowMs >= s && nowMs <= e;
             const durationMin = getDurationMinutes(item.startIso, item.endIso);
             const zebraClass = idx % 2 === 1 ? 'bg-[#faf6ee]' : 'bg-white';
+            const streamUrl = 'https://www.youtube.com/@VRCStream/live';
             const shareText = encodeURIComponent(
-              '【' + item.start + '〜】『' + item.title + '』（' + item.troupe + '）を観ます！\n#24時間VR演劇充'
+              '【' + item.start + '〜】『' + item.title + '』（' + item.troupe + '）を観ます！\n' +
+              '▼VRC放送局で生配信\n' +
+              streamUrl + '\n' +
+              '#24時間VR演劇充'
             );
             const shareUrl = 'https://x.com/intent/tweet?text=' + shareText;
 
